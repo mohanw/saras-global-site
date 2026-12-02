@@ -439,17 +439,17 @@ const sc=document.createElement("script");sc.src="https://s3.tradingview.com/ext
 const T=dark?"dark":"light";
 mk("tv-tape","embed-widget-ticker-tape.js",{symbols:[
 {proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"Nasdaq 100"},{proName:"FOREXCOM:DJI",title:"Dow 30"},
-{proName:"BSE:SENSEX",title:"Sensex"},{proName:"NSE:NIFTY",title:"Nifty 50"},{proName:"TVC:NI225",title:"Nikkei 225"},{proName:"TVC:HSI",title:"Hang Seng"},
-{proName:"TVC:UKOIL",title:"Brent"},{proName:"TVC:GOLD",title:"Gold"},{proName:"FX_IDC:USDINR",title:"USD/INR"},
+{proName:"OANDA:IN50USD",title:"India 50 (Nifty CFD)"},{proName:"OANDA:JP225USD",title:"Japan 225 (Nikkei CFD)"},{proName:"OANDA:HK33HKD",title:"Hong Kong 33 (Hang Seng CFD)"},{proName:"OANDA:UK100GBP",title:"UK 100 (FTSE CFD)"},{proName:"OANDA:DE30EUR",title:"Germany 40 (DAX CFD)"},
+{proName:"OANDA:BCOUSD",title:"Brent"},{proName:"OANDA:XAUUSD",title:"Gold"},{proName:"FX_IDC:USDINR",title:"USD/INR"},
 {proName:"BITSTAMP:BTCUSD",title:"Bitcoin"},{proName:"BITSTAMP:ETHUSD",title:"Ethereum"},{proName:"BINANCE:SOLUSDT",title:"Solana"},{proName:"BINANCE:XRPUSDT",title:"XRP"}],
 showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:T,locale:"en"});
 mk("tv-ov","embed-widget-market-overview.js",{colorTheme:T,dateRange:"1D",showChart:true,locale:"en",width:"100%",height:550,largeChartUrl:"",isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,
 plotLineColorGrowing:"rgba(43,122,116,1)",plotLineColorFalling:"rgba(215,38,30,1)",gridLineColor:"rgba(120,130,145,0.12)",scaleFontColor:"rgba(120,130,145,1)",
 belowLineFillColorGrowing:"rgba(43,122,116,0.12)",belowLineFillColorFalling:"rgba(215,38,30,0.12)",belowLineFillColorGrowingBottom:"rgba(43,122,116,0)",belowLineFillColorFallingBottom:"rgba(215,38,30,0)",symbolActiveColor:"rgba(215,38,30,0.12)",
 tabs:[
-{title:"Indices",symbols:[{s:"FOREXCOM:SPXUSD",d:"S&P 500"},{s:"FOREXCOM:NSXUSD",d:"Nasdaq 100"},{s:"FOREXCOM:DJI",d:"Dow 30"},{s:"BSE:SENSEX",d:"Sensex"},{s:"NSE:NIFTY",d:"Nifty 50"},{s:"TVC:NI225",d:"Nikkei 225"},{s:"TVC:HSI",d:"Hang Seng"},{s:"TVC:UKX",d:"FTSE 100"}]},
+{title:"Indices",symbols:[{s:"FOREXCOM:SPXUSD",d:"S&P 500"},{s:"FOREXCOM:NSXUSD",d:"Nasdaq 100"},{s:"FOREXCOM:DJI",d:"Dow 30"},{s:"OANDA:IN50USD",d:"India 50 (Nifty CFD)"},{s:"OANDA:JP225USD",d:"Japan 225 (Nikkei CFD)"},{s:"OANDA:HK33HKD",d:"Hong Kong 33 (Hang Seng CFD)"},{s:"OANDA:UK100GBP",d:"UK 100 (FTSE CFD)"},{s:"OANDA:DE30EUR",d:"Germany 40 (DAX CFD)"}]},
 {title:"Crypto",symbols:[{s:"BITSTAMP:BTCUSD",d:"Bitcoin"},{s:"BITSTAMP:ETHUSD",d:"Ethereum"},{s:"BINANCE:SOLUSDT",d:"Solana"},{s:"BINANCE:XRPUSDT",d:"XRP"},{s:"BINANCE:BNBUSDT",d:"BNB"}]},
-{title:"Commodities",symbols:[{s:"TVC:UKOIL",d:"Brent crude"},{s:"TVC:USOIL",d:"WTI crude"},{s:"TVC:GOLD",d:"Gold"},{s:"TVC:SILVER",d:"Silver"},{s:"TVC:DXY",d:"US dollar index"}]},
+{title:"Commodities",symbols:[{s:"OANDA:BCOUSD",d:"Brent crude"},{s:"OANDA:WTICOUSD",d:"WTI crude"},{s:"OANDA:XAUUSD",d:"Gold"},{s:"OANDA:XAGUSD",d:"Silver"},{s:"OANDA:XCUUSD",d:"Copper"}]},
 {title:"Forex",symbols:[{s:"FX_IDC:USDINR",d:"USD/INR"},{s:"FX:EURUSD",d:"EUR/USD"},{s:"FX:USDJPY",d:"USD/JPY"},{s:"FX_IDC:USDAED",d:"USD/AED"}]}]})}
 function tvMaybe(){if((location.hash||"")==="#today")tv()}
 addEventListener("hashchange",tvMaybe);tvMaybe();
