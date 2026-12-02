@@ -145,6 +145,10 @@ footer a{display:block;color:#b9c6d4;text-decoration:none;font-size:14.5px;paddi
 .td-cal b{display:block;font:600 13px "IBM Plex Mono",monospace;color:var(--ink)}.td-cal i{font:normal 11.5px "IBM Plex Mono",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
 .td-cal p{margin:4px 0;font-size:15px;line-height:1.45}.td-cal a{font:12px "IBM Plex Mono",monospace;color:var(--mute)}
 @media(max-width:900px){.td-top,.td-two{grid-template-columns:1fr}.td-brief{padding:24px 20px}.td-brief h2{font-size:25px}}
+
+.tv-tape{margin:22px 0 6px;min-height:46px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.tv-ov{margin:18px 0 8px;min-height:560px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.tv-cr{font:12px "IBM Plex Mono",monospace;color:var(--mute);padding:6px 10px}.tv-cr a{color:var(--mute)}
 .up{color:#1c7c54}.dn{color:var(--red)}
 .td-n{list-style:none;padding:0;margin:14px 0}.td-n li{padding:14px 0;border-top:1px solid var(--line)}.td-n a{font:500 18px/1.35 "Newsreader",serif;color:var(--ink);text-decoration:none}.td-n a:hover{color:var(--red);text-decoration:underline}.td-n small{display:block;margin-top:4px;color:var(--mute);font:12.5px "IBM Plex Mono",monospace}
 </style></head>
@@ -371,8 +375,12 @@ footer a{display:block;color:#b9c6d4;text-decoration:none;font-size:14.5px;paddi
 <section class="pg" id="today">
 <h1>Today</h1>
 <p class="lead">The day's market brief: what moved, what matters and what is coming up.</p>
+<div class="tv-tape" id="tv-tape" aria-label="Live market ticker"></div>
 <article class="td-brief"><p class="td-k">Market brief · <span id="td-asof"></span></p><h2 id="td-bt"></h2><p id="td-bs"></p></article>
 <div class="td-top" id="td-top"></div>
+<h2>Live markets</h2>
+<p class="note">Live quotes from TradingView. Some exchange data may be delayed; index prices may be shown through CFD or futures proxies.</p>
+<div class="tv-ov" id="tv-ov"></div>
 <h2>What moved</h2>
 <p class="note" id="td-note"></p>
 <div class="td-g" id="td-grid"></div>
@@ -422,6 +430,30 @@ $("#sub").hidden=!ST.includes(h);
 $$("#sub a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 window.scrollTo(0,0)}
 addEventListener("hashchange",route);
+let tvDone=false;function tv(){if(tvDone)return;tvDone=true;
+const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light";
+function mk(host,file,cfg){const h=document.getElementById(host);if(!h)return;const c=document.createElement("div");c.className="tradingview-widget-container";
+const w=document.createElement("div");w.className="tradingview-widget-container__widget";c.appendChild(w);
+const cr=document.createElement("div");cr.className="tv-cr";const a=document.createElement("a");a.href="https://www.tradingview.com/";a.target="_blank";a.rel="noopener nofollow";a.textContent="Market data by TradingView";cr.appendChild(a);
+const sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/"+file;sc.async=true;sc.textContent=JSON.stringify(cfg);c.appendChild(sc);h.appendChild(c);h.appendChild(cr)}
+const T=dark?"dark":"light";
+mk("tv-tape","embed-widget-ticker-tape.js",{symbols:[
+{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"Nasdaq 100"},{proName:"FOREXCOM:DJI",title:"Dow 30"},
+{proName:"BSE:SENSEX",title:"Sensex"},{proName:"NSE:NIFTY",title:"Nifty 50"},{proName:"TVC:NI225",title:"Nikkei 225"},{proName:"TVC:HSI",title:"Hang Seng"},
+{proName:"TVC:UKOIL",title:"Brent"},{proName:"TVC:GOLD",title:"Gold"},{proName:"FX_IDC:USDINR",title:"USD/INR"},
+{proName:"BITSTAMP:BTCUSD",title:"Bitcoin"},{proName:"BITSTAMP:ETHUSD",title:"Ethereum"},{proName:"BINANCE:SOLUSDT",title:"Solana"},{proName:"BINANCE:XRPUSDT",title:"XRP"}],
+showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:T,locale:"en"});
+mk("tv-ov","embed-widget-market-overview.js",{colorTheme:T,dateRange:"1D",showChart:true,locale:"en",width:"100%",height:550,largeChartUrl:"",isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,
+plotLineColorGrowing:"rgba(43,122,116,1)",plotLineColorFalling:"rgba(215,38,30,1)",gridLineColor:"rgba(120,130,145,0.12)",scaleFontColor:"rgba(120,130,145,1)",
+belowLineFillColorGrowing:"rgba(43,122,116,0.12)",belowLineFillColorFalling:"rgba(215,38,30,0.12)",belowLineFillColorGrowingBottom:"rgba(43,122,116,0)",belowLineFillColorFallingBottom:"rgba(215,38,30,0)",symbolActiveColor:"rgba(215,38,30,0.12)",
+tabs:[
+{title:"Indices",symbols:[{s:"FOREXCOM:SPXUSD",d:"S&P 500"},{s:"FOREXCOM:NSXUSD",d:"Nasdaq 100"},{s:"FOREXCOM:DJI",d:"Dow 30"},{s:"BSE:SENSEX",d:"Sensex"},{s:"NSE:NIFTY",d:"Nifty 50"},{s:"TVC:NI225",d:"Nikkei 225"},{s:"TVC:HSI",d:"Hang Seng"},{s:"TVC:UKX",d:"FTSE 100"}]},
+{title:"Crypto",symbols:[{s:"BITSTAMP:BTCUSD",d:"Bitcoin"},{s:"BITSTAMP:ETHUSD",d:"Ethereum"},{s:"BINANCE:SOLUSDT",d:"Solana"},{s:"BINANCE:XRPUSDT",d:"XRP"},{s:"BINANCE:BNBUSDT",d:"BNB"}]},
+{title:"Commodities",symbols:[{s:"TVC:UKOIL",d:"Brent crude"},{s:"TVC:USOIL",d:"WTI crude"},{s:"TVC:GOLD",d:"Gold"},{s:"TVC:SILVER",d:"Silver"},{s:"TVC:DXY",d:"US dollar index"}]},
+{title:"Forex",symbols:[{s:"FX_IDC:USDINR",d:"USD/INR"},{s:"FX:EURUSD",d:"EUR/USD"},{s:"FX:USDJPY",d:"USD/JPY"},{s:"FX_IDC:USDAED",d:"USD/AED"}]}]})}
+function tvMaybe(){if((location.hash||"")==="#today")tv()}
+addEventListener("hashchange",tvMaybe);tvMaybe();
+
 function surf(){const N=22,P=(i,j)=>{const x=(i-N/2)/N*2,y=(j-N/2)/N*2,z=(x*x-y*y)*.9+Math.sin(x*3)*.15;return[240+(x-y)*110,215+(x+y)*52-z*80]};
 let s='<circle cx="340" cy="125" r="80" fill="#d7261e"/>';
 for(let i=0;i<=N;i++){let a="",b="";for(let j=0;j<=N;j++){const p=P(i,j),q=P(j,i);a+=(j?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);b+=(j?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}
