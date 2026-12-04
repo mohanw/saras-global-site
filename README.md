@@ -26,6 +26,7 @@ Website of Saras Global (Saras Global Ventures LTD and Saras Fintech LLP).
   `.lead`, `.note`, `ol.flow`, `.rs` (red first letter "S").
 - **Market page:** data in `<script type="application/json" id="today-data">` (schema in the
   scheduled task's prompt); rendered by the script; TradingView widgets load lazily.
+- **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`) with Consent Mode; default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one `page_view` per section as `/<id>` (`sgPV`). Keep "Page changes based on browser history events" off in the GA stream's enhanced measurement.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a copy.
 
