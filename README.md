@@ -1,6 +1,6 @@
 # saras-global.com
 
-Website of Saras Global (Saras Global Ventures LTD and Saras Fintech LLP).
+Website of Saras Global (Saras Global Ventures LTD and Saras Fintech).
 
 ### Visual identity (shared by website and app)
 
