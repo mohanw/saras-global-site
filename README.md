@@ -15,10 +15,12 @@ Website of Saras Global (Saras Global Ventures LTD and Saras Fintech LLP).
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research`, `#investing` (Approach), `#technology`, `#fintech`,
   `#culture`, `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
-  `#prism` (Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
+  `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
+  `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market)).
-- Main menu: Market, Technology, Research, Saras-Trader, Saras-Prism, Approach, Culture, Contact,
-  About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script).
+- Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Contact,
+  About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
+  has one too (`#sub2`, list `SU`: suite, simulator, trader, prism).
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
   map in the script.
 - CSS tokens on `:root` (section 1), dark mode via `prefers-color-scheme` and `data-theme`.
