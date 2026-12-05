@@ -16,7 +16,7 @@ Website of Saras Global (Saras Global Ventures LTD and Saras Fintech LLP).
   time (`#home`, `#about`, `#research`, `#investing` (Approach), `#technology`, `#fintech`,
   `#culture`, `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
-  `#prism` (Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
+  `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market)).
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
