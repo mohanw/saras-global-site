@@ -46,7 +46,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism).
-- Plans are shown as `.plans` cards (trial, Pro, Annual, Elite) on `#suite` and each product page;
+- Plans are shown as `.plans` cards (trial, Monthly, Annual, 2 years) on `#suite` (with a one / any two / whole suite toggle, `#plan-size`) and each product page;
   `#suite` also has the "Build your suite" price calculator (`#suite-calc`, prices in the script).
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
   map in the script.
