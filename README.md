@@ -39,7 +39,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 **Structure:** one self-contained `index.html` (~1.5 MB, includes base64 images). No build step.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
-  `#culture`, `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
+  `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
   Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
