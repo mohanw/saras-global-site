@@ -1,0 +1,30 @@
+# Keeps the Market page data block safe (security fix 13).
+# On pull requests it checks the block. On pushes to main (including the scheduled
+# Market refresh) it escapes any "<" in the block and commits the fix straight back.
+name: Market data check
+on:
+  pull_request:
+    paths: [index.html]
+  push:
+    branches: [main]
+    paths: [index.html]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check (pull request)
+        if: github.event_name == 'pull_request'
+        run: python3 .github/scripts/today_data.py
+      - name: Escape and commit (main)
+        if: github.event_name == 'push'
+        run: |
+          python3 .github/scripts/today_data.py --fix
+          if ! git diff --quiet index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Market data: escape < in today-data"
+            git push
+          fi
