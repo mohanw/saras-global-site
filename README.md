@@ -60,6 +60,10 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 
+**Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
+small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).
+A new outside script, font, frame or API host must be added to that policy, or the browser blocks it.
+
 **Editing tips:** the file is large; change it with exact string replacement (Python
 `str.replace` with an assertion on the count), never broad regexes. Check with Playwright at
 1440 px and 390 px (no horizontal overflow, no page errors) before pushing.
