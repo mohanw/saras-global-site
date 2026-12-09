@@ -43,7 +43,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
-  `#today` (Market)).
+  `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism).
