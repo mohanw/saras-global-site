@@ -58,7 +58,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`) with Consent Mode; default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one `page_view` per section as `/<id>` (`sgPV`). Keep "Page changes based on browser history events" off in the GA stream's enhanced measurement.
 - **Visit counter:** footer `#vc`; POSTs once per session (`sessionStorage` `sg_v`) to `https://app.saras-global.com/api/visits`, otherwise GETs; hidden if the call fails.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
-  sends the visitor a copy.
+  sends the visitor a short confirmation (not the message text).
 
 **Editing tips:** the file is large; change it with exact string replacement (Python
 `str.replace` with an assertion on the count), never broad regexes. Check with Playwright at
