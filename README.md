@@ -39,11 +39,12 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 **Structure:** one self-contained `index.html` (~1.5 MB, includes base64 images). No build step.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research`, `#investing` (Approach), `#technology`, `#fintech`,
-  `#culture`, `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
+  `#culture`, `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
+  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market)).
-- Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Contact,
+- Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism).
 - Plans are shown as `.plans` cards (trial, Monthly, Annual, 2 years) on `#suite` (with a one / any two / whole suite toggle, `#plan-size`) and each product page;
