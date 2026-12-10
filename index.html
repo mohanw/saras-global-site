@@ -713,7 +713,7 @@ function decorate(){
 decorate();
 function clocks(){
  const host=document.getElementById("ck");if(!host)return;
- const Z=[["Tokyo","Asia/Tokyo"],["Hong Kong","Asia/Hong_Kong"],["Singapore","Asia/Singapore"],["Mumbai","Asia/Kolkata"],["Dubai","Asia/Dubai"],["Frankfurt","Europe/Berlin"],["London","Europe/London"],["New York","America/New_York"]];
+ const Z=[["New York","America/New_York"],["London","Europe/London"],["Frankfurt","Europe/Berlin"],["Dubai","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["Singapore","Asia/Singapore"],["Hong Kong","Asia/Hong_Kong"],["Tokyo","Asia/Tokyo"]];
  const NS="http://www.w3.org/2000/svg";let ticks="";
  for(let i=0;i<12;i++){const a=i*30*Math.PI/180,m=i%3===0,r1=m?33:36,r2=44;ticks+=`<line class="tk${m?" m":""}" x1="${(50+Math.sin(a)*r1).toFixed(1)}" y1="${(50-Math.cos(a)*r1).toFixed(1)}" x2="${(50+Math.sin(a)*r2).toFixed(1)}" y2="${(50-Math.cos(a)*r2).toFixed(1)}"/>`}
  host.innerHTML=Z.map(([n,z],i)=>`<div class="ck" role="group" aria-label="${n}"><svg viewBox="0 0 100 100" aria-hidden="true">${ticks}<line class="hh" id="ckh${i}" x1="50" y1="50" x2="50" y2="29"/><line class="mh" id="ckm${i}" x1="50" y1="50" x2="50" y2="17"/><line class="sh" id="cks${i}" x1="50" y1="56" x2="50" y2="14"/><circle cx="50" cy="50" r="2.6" fill="#ff5a50"/></svg><b>${n}</b><time id="ckt${i}"></time></div>`).join("");
