@@ -125,7 +125,7 @@ footer a{display:block;color:#b9c6d4;text-decoration:none;font-size:14.5px;paddi
 
 .clocks{border-top:1px solid #1d3550;padding:22px 0 34px}
 .ck-t{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.04em;color:#f0a39f;margin:0 0 14px}
-.ck-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.ck-row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .ck{display:flex;flex-direction:column;align-items:center;text-align:center}
 .ck svg{width:84px;height:84px;display:block}
 .ck b{display:block;margin-top:8px;font:500 14px "IBM Plex Sans",sans-serif;color:#dbe5ef;letter-spacing:.01em}
@@ -605,7 +605,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 <section class="pg" id="today">
 <h1>Market</h1>
 <p class="lead">The day's market brief: what moved, what matters and what is coming up.</p>
-<figure class="co-hero co-map"><div class="clocks co-clocks" aria-label="Live local time in seven global financial centres"><p class="ck-t">Global markets, live</p><div id="ck" class="ck-row"></div></div>
+<figure class="co-hero co-map"><div class="clocks co-clocks" aria-label="Live local time in eight global financial centres"><p class="ck-t">Global markets, live</p><div id="ck" class="ck-row"></div></div>
 <figcaption><div><p class="co-eye">Market brief</p><p class="co-big">One world, one market <em>day.</em></p></div><p>From Tokyo and Mumbai to London and New York, markets hand over to each other around the clock. Here is what moved, what matters and what is coming up, refreshed twice a day.</p></figcaption></figure>
 <div class="tv-tape" id="tv-tape" aria-label="Live market ticker"></div>
 <article class="td-brief"><p class="td-k">Market brief · <span id="td-asof"></span></p><h2 id="td-bt"></h2><p id="td-bs"></p></article>
@@ -713,7 +713,7 @@ function decorate(){
 decorate();
 function clocks(){
  const host=document.getElementById("ck");if(!host)return;
- const Z=[["Dubai","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["New York","America/New_York"],["Tokyo","Asia/Tokyo"],["Singapore","Asia/Singapore"],["London","Europe/London"],["Hong Kong","Asia/Hong_Kong"]];
+ const Z=[["Tokyo","Asia/Tokyo"],["Hong Kong","Asia/Hong_Kong"],["Singapore","Asia/Singapore"],["Mumbai","Asia/Kolkata"],["Dubai","Asia/Dubai"],["Frankfurt","Europe/Berlin"],["London","Europe/London"],["New York","America/New_York"]];
  const NS="http://www.w3.org/2000/svg";let ticks="";
  for(let i=0;i<12;i++){const a=i*30*Math.PI/180,m=i%3===0,r1=m?33:36,r2=44;ticks+=`<line class="tk${m?" m":""}" x1="${(50+Math.sin(a)*r1).toFixed(1)}" y1="${(50-Math.cos(a)*r1).toFixed(1)}" x2="${(50+Math.sin(a)*r2).toFixed(1)}" y2="${(50-Math.cos(a)*r2).toFixed(1)}"/>`}
  host.innerHTML=Z.map(([n,z],i)=>`<div class="ck" role="group" aria-label="${n}"><svg viewBox="0 0 100 100" aria-hidden="true">${ticks}<line class="hh" id="ckh${i}" x1="50" y1="50" x2="50" y2="29"/><line class="mh" id="ckm${i}" x1="50" y1="50" x2="50" y2="17"/><line class="sh" id="cks${i}" x1="50" y1="56" x2="50" y2="14"/><circle cx="50" cy="50" r="2.6" fill="#ff5a50"/></svg><b>${n}</b><time id="ckt${i}"></time></div>`).join("");
