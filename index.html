@@ -970,7 +970,8 @@ function finish(){
  s.textContent="Saving your results\u2026";
  fetch(EV_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
   .then(res=>res.json().then(j=>({ok:res.ok&&j.ok,j})))
-  .then(({ok,j})=>{if(!ok)throw 0;s.textContent=j.emailed?"Your results are saved. A copy of this report is on its way to "+who.email+".":who.email?"Your results are saved. We could not email the report this time.":"Your results are saved."})
+  .then(({ok,j})=>{if(!ok)throw 0;s.textContent=j.emailed?"Your results are saved. A copy of this report is on its way to "+who.email+".":who.email?"Your results are saved. We could not email the report this time.":"Your results are saved.";
+   if(typeof j.reportUrl==="string"&&j.reportUrl.indexOf("https://app.saras-global.com/evaluation-report/")===0){const p=el("p");const a=el("a","btn pri","Open your online report");a.href=j.reportUrl;a.target="_blank";a.rel="noopener noreferrer";p.append(a,el("span","note"," Your private link to this report, to keep or print. Bookmark it: it is the only way back to this report unless you gave an email."));s.after(p)}})
   .catch(()=>{s.textContent="We could not save your results this time, but your report above is complete."});
 }
 window.__evScore=score; // used by tests
