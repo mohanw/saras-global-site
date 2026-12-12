@@ -62,11 +62,11 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`) with Consent Mode; default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one `page_view` per section as `/<id>` (`sgPV`). Keep "Page changes based on browser history events" off in the GA stream's enhanced measurement.
 - **Visit counter:** footer `#vc`; POSTs once per session (`sessionStorage` `sg_v`) to `https://app.saras-global.com/api/visits`, otherwise GETs; hidden if the call fails.
 - **Trading Evaluation Test (`#evaluation`):** 64 questions in four parts (about you, knowledge, temperament,
-  scenarios), scored in the browser by the test script (search `Trading Evaluation Test (#evaluation)`), which shows the
-  report on screen. If `EV_API` holds a Google Apps Script web app URL (`/exec`), each completed test (with the
-  person's consent) is posted there as text/plain JSON (`no-cors`); the script appends a row to its Responses sheet
-  and emails the report if an email was given. `script.google.com` and `script.googleusercontent.com` are in
-  `connect-src` for this. The scoring rules live in the "Trading Evaluation Test – 64Q question bank" sheet.
+  scenarios), scored in the browser by the test script (search `Trading Evaluation Test (#evaluation)`) for an instant
+  on-screen report. With the person's consent the raw answers are posted to `https://app.saras-global.com/api/evaluation`
+  (`EV_API`), which scores them again on the server (`src/lib/evaluation/scoring.ts` in `mohanw/saras-magix`), stores an
+  `EvaluationResult` row and emails the report if an email was given. Keep both scoring copies in step; the rules live in
+  the "Trading Evaluation Test – 64Q question bank" sheet.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- Security (fix 11, 9 Dec 2026). GitHub Pages cannot send headers, so the policy is set here.
      Add any new outside script, font, frame or API host to this list, or the browser will block it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-global.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-global.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-global.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -736,7 +736,7 @@ today();
 
 /* Trading Evaluation Test (#evaluation). Scoring follows the "Scoring rules" tab of the 64Q question bank. */
 (function(){
-const EV_API=""; // Apps Script web app URL (ends in /exec). Leave empty to show results without saving.
+const EV_API="https://app.saras-global.com/api/evaluation"; // the app stores the result (re-scored on the server) and emails the report
 const LIK=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
 const IDK="I don't know";
 // [id, area, text, options, key]  key: index of correct option (B), points per option (D), true when reverse scored (C)
@@ -966,11 +966,11 @@ function finish(){
  try{sgPV("evaluation-result","Trading Evaluation Test result")}catch(_){}
  const s=$("#ev-save");
  if(!EV_API||who.hp){s.textContent="";return}
- const flat={};Object.keys(ans).forEach(k=>flat[k]=Array.isArray(ans[k])?ans[k].map(i=>A[1][3][i]).join("; "):ans[k]);
- const payload={v:1,name:who.name,email:who.email,consent:true,seconds:secs,answers:flat,result:{knowledge:r.knowledge,level:r.level,areas:r.areas,guess:r.guess,traits:r.traits,dq:r.dq,quality:r.quality,flags:r.flags,styles:r.styles,archetype:r.archetype,next:r.next}};
- s.textContent="Saving your results…";
- fetch(EV_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-  .then(()=>{s.textContent=who.email?"Your results are saved. A copy of this report is on its way to "+who.email+".":"Your results are saved."})
+ const payload={v:1,name:who.name,email:who.email,consent:true,seconds:secs,answers:ans,website:who.hp};
+ s.textContent="Saving your results\u2026";
+ fetch(EV_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .then(res=>res.json().then(j=>({ok:res.ok&&j.ok,j})))
+  .then(({ok,j})=>{if(!ok)throw 0;s.textContent=j.emailed?"Your results are saved. A copy of this report is on its way to "+who.email+".":who.email?"Your results are saved. We could not email the report this time.":"Your results are saved."})
   .catch(()=>{s.textContent="We could not save your results this time, but your report above is complete."});
 }
 window.__evScore=score; // used by tests
