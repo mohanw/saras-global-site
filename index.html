@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- Security (fix 11, 9 Dec 2026). GitHub Pages cannot send headers, so the policy is set here.
      Add any new outside script, font, frame or API host to this list, or the browser will block it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-global.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-global.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-global.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -218,6 +218,49 @@ footer a{display:block;color:#b9c6d4;text-decoration:none;font-size:14.5px;paddi
 @media(max-width:1000px){.co-flow{grid-template-columns:1fr 1fr;row-gap:28px}.co-flow:before{display:none}}
 @media(max-width:640px){.co-flow{grid-template-columns:1fr}.co-hero{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column}.co-hero img{height:220px}.co-hero:after{display:none}.co-hero figcaption{position:static;transform:none;padding:24px 22px 26px;max-width:none}}
 
+
+/* Trading Evaluation Test (#evaluation) */
+#evaluation .ev-what h3{margin:0 0 8px}#evaluation .ev-what .eyebrow{margin:0 0 10px;font-size:13px}
+.ev-start{max-width:820px}.ev-start h3{margin-top:0}.ev-two{margin:18px 0 4px}
+.ev-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ev-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:15px;line-height:1.5}.ev-check input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--sage)}
+.ev-err{color:var(--red)}
+.ev-prog{position:sticky;top:var(--ev-top,64px);z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:8px}
+.ev-prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px}.ev-prog-top span{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.ev-bar{height:6px;background:var(--soft);border-radius:3px;margin-top:8px;overflow:hidden}.ev-bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .25s}
+.ev-q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:14px 0;max-width:860px}
+.ev-q.miss{border-color:var(--red)}
+.ev-q legend{float:left;width:100%;padding:0;margin:0 0 14px;font-size:16.5px;line-height:1.5;font-weight:500}.ev-q legend small{display:block;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:4px;font-weight:400}
+.ev-q fieldset{border:0;margin:0;padding:0;min-width:0}.ev-q fieldset>div{clear:both}
+.ev-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:4px;margin:0 0 8px;cursor:pointer;line-height:1.45;font-size:15px}
+.ev-opt:hover{background:var(--soft)}.ev-opt input{margin-top:3px;flex:none;accent-color:var(--sage)}
+.ev-opt:has(input:checked){border-color:var(--sage);background:var(--soft)}
+.ev-opt.idk{color:var(--mute)}
+.ev-lik{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ev-lik label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid var(--line);border-radius:4px;cursor:pointer;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.25}
+.ev-lik label b{font:500 16px "IBM Plex Mono",monospace;color:var(--ink)}
+.ev-lik label:hover{background:var(--soft)}.ev-lik input{position:absolute;opacity:0;pointer-events:none}
+.ev-lik label:has(input:checked){border-color:var(--sage);background:var(--sage);color:var(--bg)}.ev-lik label:has(input:checked) b{color:var(--bg)}
+.ev-lik label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.ev-nav{display:flex;justify-content:space-between;max-width:860px;margin-top:22px}
+.ev-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.ev-tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.ev-tile span{display:block;font:500 12.5px "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:8px}
+.ev-tile b{display:block;font:500 24px/1.2 Newsreader,serif}.ev-tile p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.ev-radar{width:100%;max-width:480px;height:auto;display:block;margin:auto;color:var(--ink)}
+.ev-bars{display:grid;gap:12px}.ev-bars div{font-size:14.5px}.ev-bars em{font-style:normal;float:right;font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.ev-bars i{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.ev-bars i s{display:block;height:100%;background:var(--sage);text-decoration:none}
+.ev-styles{display:grid;gap:10px;margin:0}
+.ev-style{display:grid;grid-template-columns:180px 1fr 150px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ev-style i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.ev-style i s{display:block;height:100%;background:var(--sage);text-decoration:none}
+.ev-style em{font-style:normal;font:500 13px "IBM Plex Mono",monospace;text-align:right}
+.ev-style .ev-lock{grid-column:2 / 4;text-align:left}.ev-style.locked{color:var(--mute)}.ev-style.locked small{grid-column:2 / 4;font-size:13px}
+.ev-flags{margin:0;padding-left:20px}.ev-flags li{margin:6px 0}
+.ev-warn{border-left:3px solid var(--red)}
+@media(max-width:900px){.ev-tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.ev-tiles{grid-template-columns:1fr}.ev-lik{gap:4px}.ev-lik label{font-size:0;padding:10px 2px}.ev-lik label b{font-size:16px}.ev-lik-ends{display:flex!important}.ev-style{grid-template-columns:1fr auto}.ev-style i{grid-column:1 / 3;grid-row:2}.ev-style.locked small{grid-column:1 / 3}.ev-style .ev-lock{grid-column:2;text-align:right}.ev-q{padding:16px}}
+.ev-opt,.ev-check,.ev-lik label{font-family:"IBM Plex Sans",sans-serif;font-weight:400;letter-spacing:0;text-transform:none}.ev-opt,.ev-check{color:var(--ink)}.ev-opt.idk{color:var(--mute)}
+.ev-lik-ends{display:none;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
 </style>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -231,7 +274,7 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <body>
 <header><div class="nav"><a class="brand" href="#home"><img alt="" src="data:image/webp;base64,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"><span><span class="rs">S</span>aras Global<small>Quantitative research, trading and algorithmic technology</small></span></a>
 <nav id="nav" aria-label="Main"><a href="#today">Market</a><a href="#technology">Technology</a><a href="#research">Research</a><a href="#frameworks">Saras-Trader</a><!-- Hidden for now (10 Dec 2026): remove "hidden" from the Trader Suite and Saras Fintech links to show them again --><a href="#suite" hidden>Trader Suite</a><a href="#investing">Approach</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#contact">Contact</a><a href="#about">About us</a><a href="#fintech" hidden>Saras Fintech</a></nav></div>
-<div id="sub" class="sub" hidden><div class="nav"><span class="tag">Saras-Trader · open indicators on TradingView</span><a href="#frameworks">Library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#faq">FAQ</a></div></div>
+<div id="sub" class="sub" hidden><div class="nav"><span class="tag">Saras-Trader · open indicators on TradingView</span><a href="#frameworks">Library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#evaluation">Evaluation test</a><a href="#faq">FAQ</a></div></div>
 <div id="sub2" class="sub" hidden><div class="nav"><span class="tag">Saras Trader Suite · learn, practise, perform</span><a href="#suite">Overview</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a></div></div></header>
 <main>
 
@@ -476,6 +519,41 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <p class="note">MagixPrism is analytical software from Saras Fintech. It does not give investment advice, manage money or execute trades for you, and past results in backtests or journals do not predict future returns. MetaTrader 4 and MetaTrader 5 are registered trademarks of MetaQuotes Ltd; MagixPrism is not affiliated with MetaQuotes or any broker or prop firm. Read our <a href="#risk">risk disclosure</a>.</p>
 </section>
 
+<section class="pg" id="evaluation">
+<h1>Trading Evaluation Test</h1>
+<p class="lead">Sixty-four questions that show where you stand today: what you know about markets, how you tend to make decisions under pressure, and which trading styles suit you. Built for complete beginners and experienced traders alike.</p>
+<div id="ev-intro">
+<div class="cols ev-what">
+<div class="panel"><p class="eyebrow">Knowledge</p><h3>What you know</h3><p class="note">24 questions with right answers: basics, markets and instruments, options, and risk and position sizing. Choosing "I don't know" is always better than guessing.</p></div>
+<div class="panel"><p class="eyebrow">Temperament</p><h3>How you decide</h3><p class="note">24 statements on patience, emotional control, discipline, risk control, decision speed and time horizon, plus 10 real-life scenarios.</p></div>
+<div class="panel"><p class="eyebrow">Your profile</p><h3>What suits you</h3><p class="note">Your knowledge level, a trait chart, your trader archetype, how well six trading styles fit you, and a suggested next step.</p></div>
+</div>
+<div class="panel ev-start">
+<h3>Before you start</h3>
+<p class="note">About 15–20 minutes. Answer as you really are, not as you would like to be. There are no trick questions, and the result is only as useful as your honesty.</p>
+<form id="ev-form" novalidate>
+<div class="two ev-two">
+<div class="row"><label for="ev-name">Your name (optional)</label><input id="ev-name" type="text" maxlength="80" autocomplete="name"></div>
+<div class="row"><label for="ev-email">Email (optional, to receive a copy of your report)</label><input id="ev-email" type="text" inputmode="email" maxlength="120" autocomplete="email"></div>
+</div>
+<input id="ev-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="ev-hp">
+<label class="ev-check"><input id="ev-consent" type="checkbox"> I agree that <span class="rs">S</span>aras Global stores my answers and results to send my report and to improve this test. See the <a href="#privacy">privacy notice</a>.</label>
+<p class="note ev-err" id="ev-start-err" hidden>Please tick the box to agree before you start. If you added an email, check that it is complete.</p>
+<button class="btn pri" type="submit">Start the test</button>
+</form>
+<p class="note">This is an educational self-assessment. It is not investment advice, a suitability assessment or a recommendation to trade any product. Read our <a href="#risk">risk disclosure</a>.</p>
+</div>
+</div>
+<div id="ev-quiz" hidden>
+<div class="ev-prog"><div class="ev-prog-top"><b id="ev-part"></b><span id="ev-count"></span></div><div class="ev-bar"><i id="ev-fill"></i></div></div>
+<p class="note" id="ev-part-note"></p>
+<div id="ev-qs"></div>
+<p class="note ev-err" id="ev-q-err" hidden>Please answer every question on this page to continue. The unanswered ones are marked.</p>
+<div class="ev-nav"><button class="btn" type="button" id="ev-back">Back</button><button class="btn pri" type="button" id="ev-next">Next</button></div>
+</div>
+<div id="ev-result" hidden></div>
+</section>
+
 <section class="pg" id="faq">
 <h1>FAQ and glossary</h1>
 <p class="lead">Straight answers about the firm, the Saras-Trader indicators, and the terms we use.</p>
@@ -530,6 +608,7 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 <dl>
 <dt>No accounts or advertising</dt><dd>You do not need to register, and the site uses no advertising trackers.</dd>
 <dt>Contact form</dt><dd>If you use the form on the Contact page, we receive your name, email address, topic and message, and send you a copy. We use them only to reply.</dd>
+<dt>Trading Evaluation Test</dt><dd>If you take the test and agree to it, we store your answers, results, the time you took and, if you give them, your name and email address. We use them to send you your report and to improve the test, and we never sell them. You can ask us to delete them.</dd>
 <dt>Analytics</dt><dd>We use Google Analytics to count visits and see which sections are read, where visitors come from, and what device and country they use. Google receives this data and its privacy policy applies. Advertising features are switched off.</dd>
 <dt>Visit counter</dt><dd>The visit count at the bottom of each page goes up once per browser session. It stores no personal data: only a running total on our server, and a note in your browser for that session so you are not counted twice.</dd>
 <dt>Cookies</dt><dd>Google Analytics sets cookies only if you choose “Accept analytics”. If you choose “Essential only” or make no choice, no analytics cookies are set; Google may still receive basic, cookie-free signals that a page was viewed. Your choice is remembered in your browser, and you can change it any time with “Cookie settings” at the bottom of every page.</dd>
@@ -626,7 +705,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 </main>
 <footer><div class="fw2"><div><b>Saras Global</b><a href="mailto:info@saras-global.com">info@saras-global.com</a><a href="#contact" style="margin-top:12px">Contact page</a></div>
 <div><b>Company</b><a href="#about">About us</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#fintech">Saras Fintech</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#today">Market</a><a href="#contact">Contact</a></div>
-<div><b>Saras-Trader</b><a href="#frameworks">Indicator library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#faq">FAQ and glossary</a></div><div><b>Saras Trader Suite</b><a href="#suite">Overview and plans</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a><a href="https://app.saras-global.com/register" target="_blank" rel="noopener">Start your free trial</a></div>
+<div><b>Saras-Trader</b><a href="#frameworks">Indicator library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#evaluation">Trading Evaluation Test</a><a href="#faq">FAQ and glossary</a></div><div><b>Saras Trader Suite</b><a href="#suite">Overview and plans</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a><a href="https://app.saras-global.com/register" target="_blank" rel="noopener">Start your free trial</a></div>
 <div><b>Legal</b><a href="#risk">Risk disclosure</a><a href="#privacy">Privacy and cookies</a><button type="button" class="lnk" id="ck-open" style="display:block;color:#b9c6d4;font-size:14.5px;padding:3px 0">Cookie settings</button><a href="https://in.tradingview.com/u/Saras-Trader/#published-scripts" target="_blank" rel="noopener">Saras-Trader on TradingView</a></div></div>
 <div class="fine"><p class="vc" id="vc" hidden><span class="vc-n" id="vc-n"></span> visits since December 2026</p><p>© <span id="cy">2026</span> Saras Global. All rights reserved.</p><script>(function(){var y=new Date().getFullYear(),e=document.getElementById("cy");if(e&&y>2026)e.textContent="2026–"+y})()</script><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Illustrations are synthetic. Trading involves substantial risk of loss.</p></div></footer>
 
@@ -654,7 +733,250 @@ function draw(){ul.textContent="";N.filter(x=>cur=="All"||x.c==cur).forEach(x=>{
 tb.textContent="";cats.forEach(c=>{const b=E("button",null,c);b.type="button";b.setAttribute("role","tab");b.dataset.c=c;b.appendChild(E("span",null,c=="All"?N.length:N.filter(x=>x.c==c).length));b.onclick=()=>{cur=c;draw()};tb.appendChild(b)});draw();
 const cl=$("#td-cal");cl.textContent="";(d.calendar||[]).forEach(x=>{const l=E("li");l.append(E("i",null,x.k),E("b",null,x.d),E("p",null,x.t));if(ok(x.u))l.appendChild(lk(x.u,x.src+" ↗"));cl.appendChild(l)})}
 today();
-const ST=["frameworks","markets","observatory","faq"],SU=["suite","simulator","trader","prism"];
+
+/* Trading Evaluation Test (#evaluation). Scoring follows the "Scoring rules" tab of the 64Q question bank. */
+(function(){
+const EV_API=""; // Apps Script web app URL (ends in /exec). Leave empty to show results without saving.
+const LIK=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+const IDK="I don't know";
+// [id, area, text, options, key]  key: index of correct option (B), points per option (D), true when reverse scored (C)
+const A=[
+["A1","Experience","How long have you been trading or investing?",["Never","Less than 1 year","1–3 years","3–5 years","More than 5 years"]],
+["A2","Markets","Which markets interest you most? Choose all that apply.",["Stocks","ETFs or funds","Futures","Options","Forex","Crypto","Commodities","Not sure yet"]],
+["A3","Time available","How much time can you give to markets on a typical weekday?",["Less than 30 minutes","30 minutes–2 hours","2–4 hours","Most of the trading session"]],
+["A4","Money purpose","The money you would trade or invest with is best described as:",["Money I could afford to lose","Long-term savings","Money I need within 2 years","Money for living expenses"]],
+["A5","Goal","What is your main goal?",["Learn how markets work","Build long-term wealth","Earn regular extra income","Replace my main income","Not sure yet"]],
+["A6","Decision source","How do you mostly make (or plan to make) market decisions?",["My own analysis","A system or indicators","Tips from others or social media","Haven't decided yet"]]];
+const B=[
+["B1","Basics","What is a stop-loss order mainly used for?",["To guarantee a profit","To limit the loss if price moves against you","To buy more when price falls","To close every trade at the end of the day"],1],
+["B2","Basics","A stock trades at 105. You place a limit buy order at 100. What happens?",["It fills immediately at 105","It fills only at 100 or lower","It fills at 100 or higher","It is cancelled immediately"],1],
+["B3","Basics","You risk 2 to make 6 on a trade. What is the risk-reward ratio?",["1:3","3:1","1:2","1:6"],0],
+["B4","Basics","With a 1:3 risk-reward on every trade, roughly what win rate is needed to break even (ignoring costs)?",["25%","33%","50%","75%"],0],
+["B5","Basics","What does a market order guarantee?",["The exact price you see","That the order fills, but not the exact price","That it fills only at the open","The previous day's closing price"],1],
+["B6","Basics","What does 'going short' mean?",["Selling something you expect to fall, aiming to buy it back lower","Holding a position for a short time","Buying with borrowed money","Selling a position at a loss"],0],
+["B7","Basics","What is slippage?",["The broker's commission","The difference between the expected price and the actual fill price","Overnight interest on a position","A gap in price at the market open"],1],
+["B8","Basics","A stock falls 50%. How much must it rise to get back to the original price?",["50%","75%","100%","150%"],2],
+["B9","Markets and instruments","Buying an ETF that tracks an index gives you:",["Shares in one company","A basket of the securities in that index","A bond with fixed interest","A contract that expires on a set date"],1],
+["B10","Markets and instruments","With 10:1 leverage, a 5% move against your position changes the money you put up by roughly:",["5%","10%","50%","500%"],2],
+["B11","Markets and instruments","EUR/USD is quoted at 1.10. What does that mean?",["1 euro costs 1.10 US dollars","1 US dollar costs 1.10 euros","The euro rose 1.10% today","The spread is 1.10"],0],
+["B12","Markets and instruments","What is a futures contract?",["The right, but not the obligation, to buy","An obligation to buy or sell at a set price on a future date","A share in a company","A loan from your broker"],1],
+["B13","Markets and instruments","When does a margin call happen?",["When your account value falls below the required margin","When you make a large profit","When the market closes","When you ask to withdraw money"],0],
+["B14","Markets and instruments","What is the main purpose of diversification?",["To guarantee returns","To reduce the damage if any single holding goes wrong","To increase leverage","To avoid taxes"],1],
+["B15","Options","When does the buyer of a call option profit most?",["When the price rises well above the strike before expiry","When the price falls","When the price stays flat","When volatility drops"],0],
+["B16","Options","What is the most an option buyer can lose?",["An unlimited amount","The premium paid","The strike price","The margin held by the broker"],1],
+["B17","Options","How does time decay (theta) usually affect options?",["It helps option buyers","It hurts option buyers and helps option sellers","It only affects futures","It has no effect near expiry"],1],
+["B18","Options","You buy a call. The stock rises a little, but your option loses value. What is the most likely reason?",["You were wrong about direction","Time decay and/or a drop in implied volatility","A broker error","Calls always lose value at first"],1],
+["B19","Options","What is the maximum possible loss when selling an uncovered (naked) call?",["The premium received","The strike price","Unlimited","Zero"],2],
+["B20","Options","A call has a strike of 100 and costs 5. What is the break-even price at expiry?",["95","100","105","110"],2],
+["B21","Risk and sizing","Your account is 10,000. You risk 1% per trade and your stop is 2 points away. How many units can you buy?",["20","50","100","500"],1],
+["B22","Risk and sizing","You lose 10 trades in a row, risking 2% of your current balance each time. Roughly how much of your account is left?",["80%","82%","90%","98%"],1],
+["B23","Risk and sizing","A strategy wins 40% of trades. The average win is 3 and the average loss is 1. What is the expected result per trade?",["−0.2","+0.6","+1.2","+2.0"],1],
+["B24","Risk and sizing","What is a drawdown?",["The fall from the highest account value to the lowest point after it","The total of all losing trades","A daily loss limit","Broker fees for the month"],0]];
+const C=[
+["C1","Patience","I am comfortable waiting days or weeks for the right opportunity.",0],
+["C2","Patience","I prefer a few well-chosen decisions over many quick ones.",0],
+["C3","Patience","When nothing is happening, I feel I should be doing something.",1],
+["C4","Patience","I can let a good decision play out without checking it constantly.",0],
+["C5","Emotional control","After losing money, I can stay calm and think clearly.",0],
+["C6","Emotional control","When others are making money on something, I feel strong pressure to join in.",1],
+["C7","Emotional control","After a loss, I want to win the money back quickly.",1],
+["C8","Emotional control","My sense of self-worth does not depend on the outcome of a single decision.",0],
+["C9","Discipline","Before acting on a money decision, I plan what I will do if it goes right or wrong.",0],
+["C10","Discipline","I keep records of my decisions and review them.",0],
+["C11","Discipline","When I feel sure, I skip my own rules.",1],
+["C12","Discipline","I stick with a sound method even after a run of poor results.",0],
+["C13","Risk control","I would rather accept a small loss now than hope a bigger loss turns around.",0],
+["C14","Risk control","I decide how much I am willing to lose before committing money.",0],
+["C15","Risk control","After losses, I would increase my position size to recover faster.",1],
+["C16","Risk control","A big potential reward justifies risking a large part of my capital.",1],
+["C17","Decision speed","I can make decisions quickly when information changes fast.",0],
+["C18","Decision speed","I stay clear-headed in fast-moving, noisy situations.",0],
+["C19","Decision speed","Rapid changes make me freeze or second-guess myself.",1],
+["C20","Decision speed","I can focus on screens and information for several hours without tiring.",0],
+["C21","Time horizon","I am comfortable judging results over months or years rather than days.",0],
+["C22","Time horizon","I can hold through temporary declines if my original reasons still hold.",0],
+["C23","Time horizon","Daily price moves often change my opinion.",1],
+["C24","Time horizon","I value steady growth over quick results.",0]];
+const D=[
+["D1","Missed entry","You planned to buy at a certain price, but it moved up before you acted. What would you do?",["Buy now at the higher price","Skip it and wait for the next opportunity","Buy a smaller amount now","Buy double so the gain is still worth it"],[0,3,1,0]],
+["D2","Planned exit","Your position is down 10% and has reached the exit level you planned. What would you do?",["Sell as planned","Move the exit lower to give it room","Buy more to lower the average price","Sell half and keep half"],[3,0,0,1]],
+["D3","Losing streak","You have had three losing trades in a row this week. What would you do next?",["Stop and review what happened","Take the next trade at double size","Keep going normally if the setups are valid","Switch to a different strategy right away"],[3,0,2,1]],
+["D4","Hot tip","A friend or a social media post says a stock or coin will '10x soon'. What would you do?",["Research it and act only if it fits my plan","Buy a small amount just in case","Buy a large amount before it is too late","Ignore anything like that without looking"],[3,1,0,2]],
+["D5","Fast profit","Your position is up 20% very quickly, more than you expected. What would you do?",["Follow my exit plan (take profit or trail the stop)","Sell everything at once out of fear","Add much more because it is working","Hold with no plan and see what happens"],[3,1,0,0]],
+["D6","Market drop","The market falls 15% in a week and your long-term holdings are down. What would you do?",["Check whether my reasons still hold and act on that","Sell everything to stop the pain","Buy heavily with borrowed money","Stop looking at the account until it recovers"],[3,0,0,1]],
+["D7","Losing option","An option you bought is down 60% with a few days left to expiry. What would you do?",["Exit at the maximum loss I set beforehand","Hold to expiry hoping for a big move","Buy more while it is cheap","Sell half and hold half"],[3,0,0,1]],
+["D8","After a good month","You had a very profitable month. What would you do next month?",["Keep the same position size and rules","Double my position size","Take more trades to keep the momentum","Stop trading for the month to protect the gains"],[3,0,1,1]],
+["D9","Limited time","You can only follow markets for 30 minutes a day. Which approach fits best?",["Swing trading or long-term investing on daily or weekly charts","Scalping during short breaks","Options that expire the same day","Acting on alerts from tip channels"],[3,0,0,0]],
+["D10","Paid strategy","Someone offers a strategy with a '90% win rate and no losing months' for a fee. What would you do?",["Ask for a verified track record and drawdowns, then test it on paper first","Pay and use it with real money right away","Pay and start with a small amount of money","Dismiss every paid strategy without looking"],[3,0,1,2]]];
+const PAGES=[
+{part:"Part 1 of 4 · About you",note:"These questions are not scored. They help us tailor your report.",qs:A.map(q=>({id:q[0],t:"a",area:q[1],text:q[2],o:q[3],multi:q[0]==="A2"}))},
+{part:"Part 2 of 4 · Knowledge",note:"Each question has one correct answer. Choose “I don't know” rather than guessing.",qs:B.slice(0,12).map(q=>({id:q[0],t:"b",area:q[1],text:q[2],o:q[3]}))},
+{part:"Part 2 of 4 · Knowledge",note:"Each question has one correct answer. Choose “I don't know” rather than guessing.",qs:B.slice(12).map(q=>({id:q[0],t:"b",area:q[1],text:q[2],o:q[3]}))},
+{part:"Part 3 of 4 · Temperament",note:"How much do you agree with each statement? If you have never traded, answer for how you handle money decisions in general.",qs:C.slice(0,12).map(q=>({id:q[0],t:"c",area:q[1],text:q[2]}))},
+{part:"Part 3 of 4 · Temperament",note:"How much do you agree with each statement? If you have never traded, answer for how you handle money decisions in general.",qs:C.slice(12).map(q=>({id:q[0],t:"c",area:q[1],text:q[2]}))},
+{part:"Part 4 of 4 · Scenarios",note:"What would you do? If you have never been in this situation, pick what you honestly think you would do.",qs:D.map(q=>({id:q[0],t:"d",area:q[1],text:q[2],o:q[3]}))}];
+const TOTAL=64;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let ans={},page=0,started=0,who={};
+
+function count(){return Object.keys(ans).filter(k=>Array.isArray(ans[k])?ans[k].length:ans[k]!=null).length}
+function render(){
+ const p=PAGES[page];$("#ev-part").textContent=p.part;$("#ev-part-note").textContent=p.note;
+ const n=count();$("#ev-count").textContent=n+" of "+TOTAL+" answered";$("#ev-fill").style.width=(n/TOTAL*100)+"%";
+ const box=$("#ev-qs");box.textContent="";$("#ev-q-err").hidden=true;
+ p.qs.forEach(q=>{
+  const card=el("div","ev-q");card.id="evq-"+q.id;const fs=el("fieldset");const lg=el("legend");lg.append(el("small",null,q.id+" · "+q.area),document.createTextNode(q.text));fs.append(lg);const body=el("div");
+  if(q.t==="c"){
+   const g=el("div","ev-lik");LIK.forEach((l,i)=>{const lab=el("label");const r=el("input");r.type="radio";r.name="ev-"+q.id;r.value=i+1;r.checked=ans[q.id]===i+1;r.addEventListener("change",()=>{ans[q.id]=i+1;upd(q.id)});lab.append(r,el("b",null,String(i+1)),document.createTextNode(l));g.append(lab)});
+   body.append(g);const ends=el("div","ev-lik-ends");ends.append(el("span",null,"1 Strongly disagree"),el("span",null,"5 Strongly agree"));body.append(ends);
+  }else{
+   const opts=q.t==="b"?q.o.concat([IDK]):q.o;
+   opts.forEach((o,i)=>{const lab=el("label","ev-opt"+(q.t==="b"&&i===opts.length-1?" idk":""));const r=el("input");r.type=q.multi?"checkbox":"radio";r.name="ev-"+q.id;r.value=i;
+    if(q.multi){const cur=ans[q.id]||[];r.checked=cur.includes(i);r.addEventListener("change",()=>{let c=(ans[q.id]||[]).filter(x=>x!==i);if(r.checked)c.push(i);ans[q.id]=c.sort((a,b)=>a-b);upd(q.id)})}
+    else{const v=(q.t==="b"&&i===opts.length-1)?-1:i;r.checked=ans[q.id]===v;r.addEventListener("change",()=>{ans[q.id]=v;upd(q.id)})}
+    lab.append(r,el("span",null,o));body.append(lab)});
+  }
+  fs.append(body);card.append(fs);box.append(card)});
+ $("#ev-back").textContent=page===0?"Back to start":"Back";
+ $("#ev-next").textContent=page===PAGES.length-1?"See my results":"Next";
+}
+function upd(id){const c=document.getElementById("evq-"+id);if(c)c.classList.remove("miss");const n=count();$("#ev-count").textContent=n+" of "+TOTAL+" answered";$("#ev-fill").style.width=(n/TOTAL*100)+"%"}
+function missing(){return PAGES[page].qs.filter(q=>{const v=ans[q.id];return v==null||(Array.isArray(v)&&!v.length)})}
+function top(t){const h=document.querySelector("header"),hh=h?h.offsetHeight:0;document.documentElement.style.setProperty("--ev-top",hh+"px");const e=t&&$(t);if(!e||e.hidden){window.scrollTo(0,0);return}window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-hh-8)}
+
+$("#ev-form").addEventListener("submit",e=>{e.preventDefault();
+ const em=$("#ev-email").value.trim();const okEm=!em||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+ if(!$("#ev-consent").checked||!okEm){$("#ev-start-err").hidden=false;return}
+ $("#ev-start-err").hidden=true;who={name:$("#ev-name").value.trim().slice(0,80),email:em,hp:$("#ev-hp").value};
+ ans={};page=0;started=Date.now();$("#ev-intro").hidden=true;$("#ev-result").hidden=true;$("#ev-quiz").hidden=false;render();top("#ev-quiz");
+ try{sgPV("evaluation-start","Trading Evaluation Test started")}catch(_){}});
+$("#ev-back").addEventListener("click",()=>{if(page===0){$("#ev-quiz").hidden=true;$("#ev-intro").hidden=false;top();return}page--;render();top("#ev-quiz")});
+$("#ev-next").addEventListener("click",()=>{const m=missing();
+ if(m.length){m.forEach(q=>document.getElementById("evq-"+q.id).classList.add("miss"));$("#ev-q-err").hidden=false;document.getElementById("evq-"+m[0].id).scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(page<PAGES.length-1){page++;render();top("#ev-quiz");return}
+ finish()});
+
+/* ---------- scoring ---------- */
+function score(a,secs){
+ const r={};
+ // knowledge
+ const areas={"Basics":[0,8],"Markets and instruments":[0,6],"Options":[0,6],"Risk and sizing":[0,4]};let right=0,wrong=0,idk=0;
+ B.forEach(q=>{const v=a[q[0]];if(v===q[4]){right++;areas[q[1]][0]++}else if(v===-1)idk++;else wrong++});
+ r.knowledge=Math.round(right/24*100);r.right=right;
+ r.areas=Object.keys(areas).map(k=>({name:k,right:areas[k][0],of:areas[k][1],pct:Math.round(areas[k][0]/areas[k][1]*100)}));
+ r.optRight=areas["Options"][0];r.mktRight=areas["Markets and instruments"][0];
+ r.guess=(wrong+idk)?Math.round(wrong/(wrong+idk)*100):0;r.wrong=wrong;r.idk=idk;
+ r.level=r.knowledge>=85?"Advanced":r.knowledge>=65?"Competent":r.knowledge>=40?"Developing":"Beginner";
+ // traits
+ const sc=q=>q[3]?6-a[q[0]]:a[q[0]];const T={};
+ ["Patience","Emotional control","Discipline","Risk control","Decision speed","Time horizon"].forEach(t=>{const qs=C.filter(q=>q[1]===t);T[t]=Math.round(qs.reduce((s,q)=>s+sc(q),0)/qs.length*20)});
+ r.traits=T;
+ // scenarios
+ r.dq=Math.round(D.reduce((s,q)=>s+q[4][a[q[0]]],0)/30*100);
+ // answer quality
+ const byId=id=>C.find(q=>q[0]===id);const flags=[];
+ [["C5","C7"],["C14","C15"],["C21","C23"]].forEach(p=>{if(Math.abs(sc(byId(p[0]))-sc(byId(p[1])))>=3)flags.push("Some of your answers contradict each other ("+p[0]+" and "+p[1]+").")});
+ if(C.every(q=>a[q[0]]===a["C1"]))flags.push("You gave the same answer to every temperament statement.");
+ if(secs<360)flags.push("You finished in under 6 minutes, which is faster than careful reading allows.");
+ r.flags=flags;r.quality=flags.length?"Retake suggested":"Pass";
+ // styles
+ const kOpt=r.optRight/6*100,kMkt=r.mktRight/6*100;
+ const V={P:T["Patience"],E:T["Emotional control"],D:T["Discipline"],R:T["Risk control"],S:T["Decision speed"],H:T["Time horizon"],Q:r.dq,O:kOpt,M:kMkt};
+ const W={"Day trading":{E:20,D:20,R:10,S:30,Q:20},"Swing trading":{P:25,E:20,D:25,H:10,Q:20},"Long-term investing":{P:25,E:20,D:20,H:35},
+  "Options buying":{E:20,D:20,R:20,S:10,O:30},"Options selling":{P:10,E:15,D:20,R:25,O:30},"Futures trading":{E:20,D:20,R:25,S:15,M:20}};
+ const money=a["A4"]===2||a["A4"]===3;const lock={};const add=(s,m)=>{(lock[s]=lock[s]||[]).push(m)};
+ if(a["A3"]===0)add("Day trading","You have less than 30 minutes a day for markets");
+ if(V.E<50)add("Day trading","Emotional control is below 50");
+ if(V.S<50)add("Day trading","Decision speed is below 50");
+ if(V.D<50)add("Swing trading","Discipline is below 50");
+ const ob=[];if(r.optRight<4)ob.push("Fewer than 4 of 6 options questions correct");if(money)ob.push("The money is needed soon or for living expenses");if(V.R<60)ob.push("Risk control is below 60");
+ ob.forEach(m=>add("Options buying",m));ob.forEach(m=>add("Options selling",m));
+ if(V.R>=60&&V.R<70)add("Options selling","Risk control is below 70");
+ if(r.level==="Beginner"||r.level==="Developing")add("Options selling","Overall knowledge is below Competent");
+ const fk=[1,3,4].every(i=>a[B[8+i][0]]===B[8+i][4]); // B10, B12, B13
+ if(!fk||r.mktRight<4)add("Futures trading","Leverage, futures and margin questions not all correct");
+ if(money)add("Futures trading","The money is needed soon or for living expenses");
+ if(V.R<60)add("Futures trading","Risk control is below 60");
+ r.styles=Object.keys(W).map(s=>{const w=W[s];const v=Math.round(Object.keys(w).reduce((t,k)=>t+w[k]*V[k],0)/100);
+  return{name:s,score:v,cat:v>=80?"Strong fit":v>=65?"Good fit":v>=50?"Possible with work":"Poor fit",locked:lock[s]||null}})
+  .sort((x,y)=>(!!x.locked-!!y.locked)||y.score-x.score);
+ // next step
+ r.next=r.quality!=="Pass"?"Retake the test, taking your time":r.level==="Beginner"?"Learn the basics first":
+  (r.level==="Developing"||r.dq<60||V.E<70||V.D<70)?"Practise on paper before using real money":
+  (r.level==="Advanced"&&r.dq>=80)?"Review and refine your process":"Start small with strict limits";
+ // archetype
+ const AR=[["Sniper",V.P>=80&&V.D>=80,(V.P+V.D)/2,"Waits for a few high-quality opportunities and acts on a plan."],
+  ["Hunter",V.S>=80&&V.R>=70,(V.S+V.R)/2,"Quick to act, with risk kept under control."],
+  ["Strategist",r.optRight>=5&&V.D>=80,(kOpt+V.D)/2,"Structured, probability-minded and comfortable with complex products."],
+  ["Investor",V.H>=80&&V.P>=80,(V.H+V.P)/2,"Thinks in months and years and lets good decisions compound."],
+  ["Opportunist",V.S>=80&&V.R<70,(V.S+(100-V.R))/2,"Fast and alert, and needs firm risk limits."]].filter(x=>x[1]).sort((x,y)=>y[2]-x[2]);
+ const arch=(r.level==="Beginner"||!AR.length)?["Explorer",1,0,"Still forming a style. This is the best time to build good habits."]:AR[0];
+ r.archetype=arch[0];r.archetypeText=arch[3];
+ // notes
+ const notes=[];
+ if(a["A5"]===3&&(r.level==="Beginner"||r.level==="Developing"))notes.push("You aim to replace your main income from trading. Very few people manage this, and it needs far more knowledge and a long, tested track record first.");
+ if(a["A6"]===2)notes.push("You rely on tips from others. Building your own simple, written process will protect you from other people's mistakes.");
+ if(r.guess>=60&&wrong>=4)notes.push("You answered "+wrong+" knowledge questions wrongly instead of choosing “I don't know”. In markets, acting confidently on a wrong belief is costly; notice when you are guessing.");
+ if(money)notes.push("You described this money as needed soon or for living expenses. Leveraged products are locked for you, and any money you trade should be money you could afford to lose.");
+ r.notes=notes;r.never=a["A1"]===0;
+ return r;
+}
+
+/* ---------- results ---------- */
+function radar(T){
+ const k=Object.keys(T),cx=210,cy=190,R=130,n=k.length;let s=`<svg class="ev-radar" viewBox="-60 -6 540 392" role="img" aria-label="Trait chart: ${k.map(x=>x+" "+T[x]).join(", ")}">`;
+ const pt=(i,v)=>{const ang=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(ang)*R*v/100,cy+Math.sin(ang)*R*v/100]};
+ [20,40,60,80,100].forEach(g=>{s+=`<polygon points="${k.map((_,i)=>pt(i,g).join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-opacity=".14"/>`});
+ k.forEach((t,i)=>{const[x,y]=pt(i,100);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/>`;
+  const[lx,ly]=pt(i,122);const anc=Math.abs(lx-cx)<8?"middle":lx<cx?"end":"start";
+  s+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" dominant-baseline="middle" font-size="16" fill="currentColor" font-family="IBM Plex Sans,sans-serif">${t}</text><text x="${lx}" y="${ly+19}" text-anchor="${anc}" dominant-baseline="middle" font-size="14" fill="currentColor" fill-opacity=".6" font-family="IBM Plex Mono,monospace">${T[t]}</text>`});
+ s+=`<polygon points="${k.map((t,i)=>pt(i,T[t]).join(",")).join(" ")}" style="fill:var(--sage);fill-opacity:.22;stroke:var(--sage);stroke-width:2"/>`;
+ k.forEach((t,i)=>{const[x,y]=pt(i,T[t]);s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--sage)"/>`});
+ return s+"</svg>"}
+function bar(name,val,label){const d=el("div");d.append(document.createTextNode(name),el("em",null,label));const i=el("i");const b=el("s");b.style.width=val+"%";i.append(b);d.append(i);return d}
+function show(r){
+ const box=$("#ev-result");box.textContent="";
+ const h=el("h2",null,(who.name?who.name.split(" ")[0]+", here":"Here")+" is your trading profile");box.append(h);
+ if(r.quality!=="Pass"){const w=el("div","panel ev-warn");w.append(el("h3",null,"Your answers may not reflect you accurately"));const ul=el("ul","ev-flags");r.flags.forEach(f=>ul.append(el("li",null,f)));w.append(ul,el("p","note","Your results are shown below, but we suggest taking the test again more slowly."));box.append(w)}
+ const tiles=el("div","ev-tiles");
+ [["Knowledge level",r.level,r.right+" of 24 correct · "+r.knowledge+"/100"],["Decision quality",r.dq+"/100","From the 10 scenarios"],["Archetype","The "+r.archetype,r.archetypeText],["Suggested next step",r.next,r.never?"Based on your answers as a non-trader":"Based on all four parts"]]
+ .forEach(t=>{const d=el("div","ev-tile");d.append(el("span",null,t[0]),el("b",null,t[1]),el("p",null,t[2]));tiles.append(d)});box.append(tiles);
+ const two=el("div","two");
+ const p1=el("div","panel");p1.append(el("h3",null,"Temperament"));const rd=el("div");rd.innerHTML=radar(r.traits);p1.append(rd,el("p","note","Each trait is scored from 20 to 100. Higher is generally better for trading; for decision speed, a lower score simply points to slower styles."));
+ const p2=el("div","panel");p2.append(el("h3",null,"Knowledge by area"));const bars=el("div","ev-bars");r.areas.forEach(x=>bars.append(bar(x.name,x.pct,x.right+" of "+x.of)));p2.append(bars);
+ p2.append(el("p","note",r.idk+" “I don't know” answers and "+r.wrong+" wrong answers."));two.append(p1,p2);box.append(two);
+ const p3=el("div","panel");p3.append(el("h3",null,r.never?"How well each style would suit you":"How well each trading style suits you"));const st=el("div","ev-styles");
+ r.styles.forEach(s=>{const d=el("div","ev-style"+(s.locked?" locked":""));d.append(el("b",null,s.name));
+  if(s.locked){const em=el("em","ev-lock","Not suggested for now");d.append(em,el("small",null,s.locked.join(". ")+"."))}
+  else{const i=el("i");const b=el("s");b.style.width=s.score+"%";i.append(b);d.append(i,el("em",null,s.score+" · "+s.cat))}
+  st.append(d)});
+ p3.append(st,el("p","note","Fit scores combine your temperament, scenario answers and product knowledge. A style marked “not suggested for now” can open up as your knowledge and habits change."));box.append(p3);
+ if(r.notes.length){const p4=el("div","panel");p4.style.marginTop="24px";p4.append(el("h3",null,"Worth knowing"));const ul=el("ul","ev-flags");r.notes.forEach(n=>ul.append(el("li",null,n)));p4.append(ul);box.append(p4)}
+ const end=el("div");end.style.marginTop="24px";
+ const st2=el("p","note");st2.id="ev-save";end.append(st2);
+ const again=el("button","btn",null);again.type="button";again.textContent="Take the test again";again.addEventListener("click",()=>{box.hidden=true;$("#ev-intro").hidden=false;top()});
+ const lib=el("a","btn");lib.href="#frameworks";lib.textContent="Explore the indicator library";end.append(again,lib);
+ end.append(el("p","note","This report is an educational self-assessment based on your own answers. It is not investment advice, a suitability assessment or a recommendation to trade any product. Trading involves risk of loss."));
+ box.append(end);
+}
+function finish(){
+ const secs=Math.round((Date.now()-started)/1000);const r=score(ans,secs);
+ $("#ev-quiz").hidden=true;$("#ev-result").hidden=false;show(r);top("#ev-result");
+ try{sgPV("evaluation-result","Trading Evaluation Test result")}catch(_){}
+ const s=$("#ev-save");
+ if(!EV_API||who.hp){s.textContent="";return}
+ const flat={};Object.keys(ans).forEach(k=>flat[k]=Array.isArray(ans[k])?ans[k].map(i=>A[1][3][i]).join("; "):ans[k]);
+ const payload={v:1,name:who.name,email:who.email,consent:true,seconds:secs,answers:flat,result:{knowledge:r.knowledge,level:r.level,areas:r.areas,guess:r.guess,traits:r.traits,dq:r.dq,quality:r.quality,flags:r.flags,styles:r.styles,archetype:r.archetype,next:r.next}};
+ s.textContent="Saving your results…";
+ fetch(EV_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+  .then(()=>{s.textContent=who.email?"Your results are saved. A copy of this report is on its way to "+who.email+".":"Your results are saved."})
+  .catch(()=>{s.textContent="We could not save your results this time, but your report above is complete."});
+}
+window.__evScore=score; // used by tests
+})();
+
+const ST=["frameworks","markets","observatory","evaluation","faq"],SU=["suite","simulator","trader","prism"];
 function route(){let h=(location.hash||"#home").slice(1);if(h==="tradefx")h="prism";const el=document.getElementById(h);if(!el||!el.classList.contains("pg"))h="home";
 $$(".pg").forEach(p=>p.classList.toggle("on",p.id===h));const top=ST.includes(h)?"frameworks":SU.includes(h)?"suite":h;
 $$("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -699,7 +1021,7 @@ let s="";rows.forEach((n,k)=>{s+=`<text x="0" y="${k*36+24}" font-size="12" clas
 for(let c=0;c<C;c++){const a=V.map(x=>x[c]);if(a.every(x=>x>.1)||a.every(x=>x<-.1))s+=`<rect x="${90+c*13}" y="2" width="15" height="110" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>`}
 $("#"+id).innerHTML=s}
 function decorate(){
- const labels={about:"About us",research:"Research",technology:"Technology",investing:"Approach",fintech:"Saras Fintech",culture:"Culture",collaborations:"Collaborations · Better together",frameworks:"Saras-Trader",markets:"Saras-Trader",today:"Market",observatory:"Saras-Trader",suite:"Saras Trader Suite · Learn, practise, perform",simulator:"Saras Trader Suite · MagixSimulator",trader:"Saras Trader Suite · MagixTrader",prism:"Saras Trader Suite · MagixPrism",faq:"Saras-Trader",contact:"Contact",risk:"Legal",privacy:"Legal"};
+ const labels={about:"About us",research:"Research",technology:"Technology",investing:"Approach",fintech:"Saras Fintech",culture:"Culture",collaborations:"Collaborations · Better together",frameworks:"Saras-Trader",markets:"Saras-Trader",today:"Market",observatory:"Saras-Trader",evaluation:"Saras-Trader · Trading Evaluation Test",suite:"Saras Trader Suite · Learn, practise, perform",simulator:"Saras Trader Suite · MagixSimulator",trader:"Saras Trader Suite · MagixTrader",prism:"Saras Trader Suite · MagixPrism",faq:"Saras-Trader",contact:"Contact",risk:"Legal",privacy:"Legal"};
  function accent(h){const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let last=null,n;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
   if(!last||(last.parentNode.classList&&last.parentNode.classList.contains("rs")))return;
   const t=last.nodeValue.replace(/\s+$/,''),i=t.lastIndexOf(" ");if(i<0)return;const tail=t.slice(i+1);if(!tail)return;

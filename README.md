@@ -40,7 +40,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
-  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#frameworks` (Saras-Trader library), `#markets` (Instrument),
+  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
@@ -61,6 +61,12 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   checks pull requests and escapes it automatically on every push to `main`.
 - **Analytics:** Google Analytics 4 (`G-XQ0J9GGQZE`) with Consent Mode; default denied, banner `#sgck` stores the choice in `localStorage` `sg_consent`; `route()` sends one `page_view` per section as `/<id>` (`sgPV`). Keep "Page changes based on browser history events" off in the GA stream's enhanced measurement.
 - **Visit counter:** footer `#vc`; POSTs once per session (`sessionStorage` `sg_v`) to `https://app.saras-global.com/api/visits`, otherwise GETs; hidden if the call fails.
+- **Trading Evaluation Test (`#evaluation`):** 64 questions in four parts (about you, knowledge, temperament,
+  scenarios), scored in the browser by the test script (search `Trading Evaluation Test (#evaluation)`), which shows the
+  report on screen. If `EV_API` holds a Google Apps Script web app URL (`/exec`), each completed test (with the
+  person's consent) is posted there as text/plain JSON (`no-cors`); the script appends a row to its Responses sheet
+  and emails the report if an email was given. `script.google.com` and `script.googleusercontent.com` are in
+  `connect-src` for this. The scoring rules live in the "Trading Evaluation Test – 64Q question bank" sheet.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 
