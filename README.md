@@ -72,7 +72,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   (edit it there, not here) and loads `https://saras-trader.com/data/stock-rank.json`, which that repository's
   workflow rebuilds after each close (the host is in the CSP `connect-src`). Consolidation (`#consolidation`) and
   Smart Trigger (`#trigger`) come the same way (one menu link, "Asset Ranking", with view tabs on each page; markets India 200, US 200, Global 200, Crypto 50) from `scripts/setups-page.html` and read
-  `https://saras-trader.com/data/setups.json`.
+  `https://saras-trader.com/data/setups.json`. Each view has an Up / Down switch (Down = Lagging, Topping, Breakdown; India Down lists F&O stocks only).
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 
