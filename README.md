@@ -40,7 +40,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
-  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
+  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#rank` (Stock Rank, under Saras-Trader), `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
@@ -67,6 +67,10 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   (`EV_API`), which scores them again on the server (`src/lib/evaluation/scoring.ts` in `mohanw/saras-magix`), stores an
   `EvaluationResult` row and emails the report if an email was given. Keep both scoring copies in step; the rules live in
   the "Trading Evaluation Test – 64Q question bank" sheet.
+- **Stock Rank (`#rank`):** India 200 / US 200 momentum ranking. The page is copied from
+  `scripts/stock-rank-page.html` in `mohanw/saras-trader` by its `scripts/build_rank_page.py --site saras-global`
+  (edit it there, not here) and loads `https://saras-trader.com/data/stock-rank.json`, which that repository's
+  workflow rebuilds after each close (the host is in the CSP `connect-src`).
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 
