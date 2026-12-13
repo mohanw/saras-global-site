@@ -71,7 +71,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `scripts/stock-rank-page.html` in `mohanw/saras-trader` by its `scripts/build_rank_page.py --site saras-global`
   (edit it there, not here) and loads `https://saras-trader.com/data/stock-rank.json`, which that repository's
   workflow rebuilds after each close (the host is in the CSP `connect-src`). Consolidation (`#consolidation`) and
-  Smart Trigger (`#trigger`) come the same way from `scripts/setups-page.html` and read
+  Smart Trigger (`#trigger`) come the same way (one menu link, "Asset Ranking", with view tabs on each page; markets India 200, US 200, Global 200, Crypto 50) from `scripts/setups-page.html` and read
   `https://saras-trader.com/data/setups.json`.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
