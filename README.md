@@ -42,11 +42,11 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
   Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#rank` (Stock Rank, under Saras-Trader), `#consolidation` and `#trigger` (Consolidation and Smart Trigger, under Saras-Trader), `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
-  `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#faq`, `#privacy`, `#contact`, `#risk`,
+  `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
-  has one too (`#sub2`, list `SU`: suite, simulator, trader, prism).
+  has one too (`#sub2`, list `SU`: suite, simulator, trader, prism, portfolio).
 - Plans are shown as `.plans` cards (trial, Monthly, Annual, 2 years) on `#suite` (with a one / any two / whole suite toggle, `#plan-size`) and each product page;
   `#suite` also has the "Build your suite" price calculator (`#suite-calc`, prices in the script).
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
