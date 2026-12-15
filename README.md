@@ -40,7 +40,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
-  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#rank` (Stock Rank, under Saras-Trader), `#consolidation` and `#trigger` (Consolidation and Smart Trigger, under Saras-Trader), `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
+  Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#rank` (Asset Ranking description and sign-in button, under Saras-Trader), `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
   `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
@@ -67,12 +67,11 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   (`EV_API`), which scores them again on the server (`src/lib/evaluation/scoring.ts` in `mohanw/saras-magix`), stores an
   `EvaluationResult` row and emails the report if an email was given. Keep both scoring copies in step; the rules live in
   the "Trading Evaluation Test – 64Q question bank" sheet.
-- **Stock Rank (`#rank`):** India 200 / US 200 momentum ranking. The page is copied from
-  `scripts/stock-rank-page.html` in `mohanw/saras-trader` by its `scripts/build_rank_page.py --site saras-global`
-  (edit it there, not here) and loads `https://saras-trader.com/data/stock-rank.json`, which that repository's
-  workflow rebuilds after each close (the host is in the CSP `connect-src`). Consolidation (`#consolidation`) and
-  Smart Trigger (`#trigger`) come the same way (one menu link, "Asset Ranking", with view tabs on each page; markets India 200, US 200, Global 200, Crypto 50) from `scripts/setups-page.html` and read
-  `https://saras-trader.com/data/setups.json`. Each view has an Up / Down switch (Down = Lagging, Topping, Breakdown; India Down lists F&O stocks only).
+- **Asset Ranking (`#rank`):** since 15 Dec 2026 a login-only supporting tool of the Saras Trader Suite at
+  `https://app.saras-trader.com/asset-ranking` (Stock Rank, Consolidation, Smart Trigger; India 200, US 200, Global 200,
+  Crypto 50). This site shows a short description with "Sign in to view"; old `#consolidation` and `#trigger` links open
+  `#rank`. The section is copied from `scripts/asset-ranking-teaser.html` in `mohanw/saras-trader` by its
+  `scripts/build_rank_page.py --site saras-global` (edit it there, not here). Nothing is loaded from saras-trader.com any more.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
 
