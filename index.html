@@ -1135,7 +1135,9 @@ function draw(){
 const t=+$("#tr").value,m=+$("#mo").value,v=+$("#vo").value,h=+$("#hz").value;
 $("#trv").textContent=(t>0?"+":"")+t;$("#mov").textContent=m;$("#vov").textContent=v;
 const trend=t>25?"up":t<-25?"down":"flat",strong=m>55,vl=v<33?"compressed":v<66?"moderate":"elevated";
-const name={upT:"Advancing with support",upF:"Advancing, losing drive",downT:"Declining, gathering pace",downF:"Declining, easing",flatT:"Range with building pressure",flatF:"Quiet range"}[trend+(strong?"T":"F")];
+let name={upT:"Advancing with support",upF:"Advancing, losing drive",downT:"Declining, gathering pace",downF:"Declining, easing",flatT:"Range with building pressure",flatF:"Quiet range"}[trend+(strong?"T":"F")];
+if(trend!=="flat"&&h===-1)name=(trend==="up"?"Advancing":"Declining")+" against the higher horizon";
+else if(trend==="up"&&strong&&h===0)name="Advancing, higher horizon mixed";
 /* path */
 const s0=seed,N=90;let y=0,pts=[];
 for(let i=0;i<N;i++){const late=i>N*.6?(m-50)/50:0;y+=t/100*1.1*(1+late*.6)+rnd()*(v/100*9+1.2);pts.push(y)}
@@ -1154,7 +1156,8 @@ const hh={1:"The higher horizon agrees, which adds weight to the reading.",0:"Th
 $("#rb").textContent=`${dir} and ${mm}. ${vv} ${hh}`;
 const ch=[];
 if(trend!=="flat"&&!strong)ch.push(["Momentum recovers","Strengthens the current trend reading."]);
-if(trend!=="flat"&&strong&&h<1)ch.push(["Higher horizon turns against it","The reading would weaken even with strong momentum."]);
+if(trend!=="flat"&&h===0)ch.push(["Higher horizon turns against it","The reading would weaken"+(strong?" even with strong momentum.":".")]);
+if(trend!=="flat"&&h===-1)ch.push(["Higher horizon comes into line","Removes the main reason for caution and strengthens the reading."]);
 if(vl==="elevated")ch.push(["Volatility settles","Lowers noise and makes the reading cleaner."]);
 if(vl==="compressed")ch.push(["Volatility expands suddenly","Can end a quiet state quickly."]);
 if(trend==="flat")ch.push(["Trend breaks past 25 either way","Moves the state out of a range."]);
@@ -1203,7 +1206,7 @@ $("#mgo").href="https://in.tradingview.com/chart/?symbol="+encodeURIComponent(sy
 const hz={"15":"I","60":"I",D:"S",W:"P"}[iv],nm={I:"intraday",S:"swing",P:"positional"}[hz],metal=/XAU|XAG/i.test(sym);
 const L=LIB.map((s,i)=>i).filter(i=>HZ[i].includes(hz)&&(i!==10||metal));
 $("#mh").textContent="Indicators that suit "+nm+" use";
-$("#ms").innerHTML=L.map(i=>`<button class="li" data-i="${i}"><b>${LIB[i].n}</b><span>${LIB[i].l}</span></button>`).join("")+(metal?"":`<p class="note">The Gold/Silver model appears when you pick gold or silver.</p>`)}
+$("#ms").innerHTML=L.map(i=>`<button class="li" data-i="${i}"><b>${LIB[i].n}</b><span>${LIB[i].l}</span></button>`).join("")+(metal&&L.includes(10)?"":`<p class="note">${metal?"The Gold/Silver model works on Daily and Weekly charts. Pick one of those to see it.":"The Gold/Silver model appears when you pick gold or silver on a Daily or Weekly chart."}</p>`)}
 ["mm","mi"].forEach(i=>$("#"+i).addEventListener("change",mkt));$("#mc").addEventListener("input",mkt);
 function fqf(){const q=$("#fq").value.trim().toLowerCase();let n=0;$$("#faq details, #faq .glo div").forEach(e=>{const m=!q||e.textContent.toLowerCase().includes(q);e.hidden=!m;if(m)n++});$("#fqn").textContent=q?n+(n===1?" matching entry":" matching entries"):""}
 $("#fq").addEventListener("input",fqf);
