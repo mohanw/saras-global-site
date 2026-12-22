@@ -41,14 +41,15 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
   Cooperation → Shared success flow, `.co-*` styles), `#observatory`, `#rank` (Asset Ranking description and sign-in button, under Saras-Trader), `#evaluation` (Trading Evaluation Test, under Saras-Trader), `#frameworks` (Saras-Trader library), `#markets` (Instrument),
-  `#suite` (Saras Trader Suite overview and plans), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
+  `#suite` (Saras Trader Suite overview, free trial and price line), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism, portfolio).
-- Plans are shown as `.plans` cards (trial, Monthly, Annual, 2 years) on `#suite` (with a one / any two / whole suite toggle, `#plan-size`) and each product page;
-  `#suite` also has the "Build your suite" price calculator (`#suite-calc`, prices in the script).
+- **Prices (Mohan, 22 Dec 2026):** the site shows one line only, "Free for 14 days, then from $9 a month (₹499 in India)", in the
+  `.tryit` panel on `#suite` and each product page. Plan cards and all other prices are in the app, for signed-in members.
+  Buttons that lead to the app are teal.
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
   map in the script.
 - CSS tokens on `:root` (section 1), dark mode via `prefers-color-scheme` and `data-theme`.
