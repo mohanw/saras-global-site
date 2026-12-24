@@ -47,7 +47,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 - Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism, portfolio).
-- **Prices (Mohan, 22 Dec 2026):** the site shows one line only, "Free for 14 days, then from $9 a month (₹499 in India)", in the
+- **Prices (Mohan, 22 Dec 2026; rupees at ₹94 per dollar since 24 Dec):** the site shows one line only, "Free for 14 days, then from $9 a month (₹849 in India)", in the
   `.tryit` panel on `#suite` and each product page. Plan cards and all other prices are in the app, for signed-in members.
   Buttons that lead to the app are teal.
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
