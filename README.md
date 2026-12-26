@@ -36,7 +36,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
 **Hosting:** GitHub Pages from `main`, custom domain via `CNAME` (`saras-global.com`),
 `.nojekyll` present. Push to `main` = live in about a minute.
 
-**Structure:** one self-contained `index.html` (~1.5 MB, includes base64 images). No build step.
+**Structure:** one `index.html` (page, styles and script) plus the pictures in `images/`. No build step.
 - Pages are `<section class="pg" id="...">` blocks; a small hash router (`route()`) shows one at a
   time (`#home`, `#about`, `#research` (team photo hero, same `.co-hero` figure), `#investing` (Approach), `#technology`, `#fintech`,
   `#culture` (team photo hero, `.co-hero`), `#collaborations` (Better together: hero photo and the four-step Ideas → Presentation →
@@ -52,6 +52,9 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   Buttons that lead to the app are teal.
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
   map in the script.
+- **Pictures:** separate files in `images/`, never base64 inside the page (26 Dec 2026). Below the first screen use `loading="lazy"`
+  (written before `src`) with `width` and `height`; big ones also get a 900 px wide copy (`<name>-900.webp`) in `srcset`. Indicator screenshots
+  are in `images/indicators/` and listed in `IMG` in the script as `[name, width, height]`.
 - CSS tokens on `:root` (section 1), dark mode via `prefers-color-scheme` and `data-theme`.
 - Building blocks: `.panel`, `.two`, `.cols`, `.three`, `.btn` / `.btn.pri`, `.eyebrow`,
   `.lead`, `.note`, `ol.flow`, `.rs` (red first letter "S").
