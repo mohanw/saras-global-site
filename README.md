@@ -72,7 +72,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `EvaluationResult` row and emails the report if an email was given. Keep both scoring copies in step; the rules live in
   the "Trading Evaluation Test – 64Q question bank" sheet.
 - **Asset Ranking (`#rank`):** since 15 Dec 2026 a login-only supporting tool of the Saras Trader Suite at
-  `https://app.saras-trader.com/asset-ranking` (Stock Rank, Consolidation, Smart Trigger; India 200, US 200, Global 200,
+  `https://app.saras-trader.com/asset-ranking` (Stock Rank, Consolidation, Smart Trigger, Zone Reclaim; India 200, US 200, AI 100, World Indices 50, Global 200, Commodities,
   Crypto 50). This site shows a short description with "Sign in to view"; old `#consolidation` and `#trigger` links open
   `#rank`. The section is copied from `scripts/asset-ranking-teaser.html` in `mohanw/saras-trader` by its
   `scripts/build_rank_page.py --site saras-global` (edit it there, not here). Nothing is loaded from saras-trader.com any more.
