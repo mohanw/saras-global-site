@@ -44,7 +44,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `#suite` (Saras Trader Suite overview, free trial and price line), `#simulator` (MagixSimulator), `#trader` (MagixTrader),
   `#prism` (MagixPrism, formerly Saras-Prism; old `#tradefx` redirects), `#portfolio` (MagixPortfolio, the fourth product since 13 Dec 2026), `#faq`, `#privacy`, `#contact`, `#risk`,
   `#today` (Market; world map hero with the caption below it, `.co-hero.co-map`)).
-- Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Approach, Culture, Collaborations, Contact,
+- Main menu: Market, Technology, Research, Saras-Trader, Trader Suite, Publications, Approach, Culture, Collaborations, Contact,
   About us, Saras Fintech. Saras-Trader has a sub-menu (`#sub`, list `ST` in the script); Trader Suite
   has one too (`#sub2`, list `SU`: suite, simulator, trader, prism, portfolio).
 - **Prices (Mohan, 22 Dec 2026; rupees at ₹94 per dollar since 24 Dec):** the site shows one line only, "Free for 14 days, then from $9 a month (₹849 in India)", in the
@@ -78,6 +78,10 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `scripts/build_rank_page.py --site saras-global` (edit it there, not here). Nothing is loaded from saras-trader.com any more.
 - **Contact form:** posts to the Saras-Prism app's contact endpoint, which emails the team and
   sends the visitor a short confirmation (not the message text).
+
+**Publications (`#publications`, 31 Dec 2026):** articles, research papers and videos. The list and the articles are kept in `mohanw/saras-trader`
+(`publications/list.json`, see its README) and loaded from `https://saras-trader.com`; nothing is added here. The section is copied from that repository's
+`scripts/publications-section.html` with `scripts/build_publications_page.py --site saras-global` (edit it there, not here).
 
 **Security tags:** the `<head>` starts with a Content-Security-Policy meta tag, a referrer policy and a
 small script that hides the page when another site puts it in a frame (GitHub Pages can't send headers).
