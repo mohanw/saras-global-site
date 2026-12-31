@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- Security (fix 11, 9 Dec 2026). GitHub Pages cannot send headers, so the policy is set here.
      Add any new outside script, font, frame or API host to this list, or the browser will block it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.saras-trader.com https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-trader.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://saras-trader.com https://app.saras-trader.com https://app.saras-global.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.saras-trader.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -271,10 +271,22 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 #rank .ar-cta{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:26px 0 8px}
 </style>
 <!-- /stock-rank:css -->
+<!-- publications:css -->
+<style>
+#publications h2{margin-top:52px}#pb-f{margin:0 0 8px}#pb-f[hidden]{display:none}
+.pb-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;margin:22px 0 8px}
+.pb-c{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none;transition:box-shadow .2s ease}
+.pb-c:hover{box-shadow:0 14px 30px var(--shadow)}.pb-c:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.pb-p{position:relative;aspect-ratio:16/9;background:#0d1722}.pb-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb-p i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#2b7a74;box-shadow:0 0 0 5px rgba(13,23,34,.55)}.pb-p i:after{content:"";position:absolute;left:24px;top:18px;border:solid transparent;border-width:12px 0 12px 18px;border-left-color:#fff}
+.pb-t{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}.pb-m{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--mute);margin:0 0 8px}
+.pb-t h3{font:500 25px/1.2 Newsreader,Georgia,serif;margin:0 0 10px}.pb-t p:not(.pb-m){font-size:15.5px;line-height:1.55;color:var(--mute);margin:0 0 16px}.pb-a{margin-top:auto;color:var(--sage);font-weight:500;font-size:15.5px}
+</style>
+<!-- /publications:css -->
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="#home"><img alt="" src="images/crane-302.webp"><span><span class="rs">S</span>aras Global<small>Quantitative research, trading and algorithmic technology</small></span></a>
-<nav id="nav" aria-label="Main"><a href="#today">Market</a><a href="#technology">Technology</a><a href="#research">Research</a><a href="#frameworks">Saras-Trader</a><!-- Hidden for now (10 Dec 2026): remove "hidden" from the Trader Suite and Saras Fintech links to show them again --><a href="#suite" hidden>Trader Suite</a><a href="#investing">Approach</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#contact">Contact</a><a href="#about">About us</a><a href="#fintech" hidden>Saras Fintech</a></nav></div>
+<nav id="nav" aria-label="Main"><a href="#today">Market</a><a href="#technology">Technology</a><a href="#research">Research</a><a href="#frameworks">Saras-Trader</a><!-- Hidden for now (10 Dec 2026): remove "hidden" from the Trader Suite and Saras Fintech links to show them again --><a href="#suite" hidden>Trader Suite</a><a href="#publications">Publications</a><a href="#investing">Approach</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#contact">Contact</a><a href="#about">About us</a><a href="#fintech" hidden>Saras Fintech</a></nav></div>
 <div id="sub" class="sub" hidden><div class="nav"><span class="tag">Saras-Trader · open indicators on TradingView</span><a href="#frameworks">Library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#rank">Asset Ranking</a><a href="#evaluation">Evaluation test</a><a href="#faq">FAQ</a></div></div>
 <div id="sub2" class="sub" hidden><div class="nav"><span class="tag">Saras Trader Suite · learn, practise, perform</span><a href="#suite">Overview</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a><a href="#portfolio">MagixPortfolio</a></div></div></header>
 <main>
@@ -659,6 +671,15 @@ var sgLast="";function sgPV(id,title){if(id===sgLast)return;sgLast=id;gtag("even
 
 </section>
 
+<!-- publications:page -->
+<section class="pg" id="publications">
+<h1>Publications</h1>
+<p class="lead">Articles, research papers and videos by Saras-Trader on markets and trading, collected in one place. New work is added from time to time.</p>
+<div class="tabs" id="pb-f" role="group" aria-label="Show" hidden></div>
+<div id="pb-l" aria-live="polite"><p>Loading the list…</p></div>
+<p class="note" style="margin-top:36px">For education only, not investment advice. Each piece shows its date: prices, rules and tax change, so check them again before you act.</p>
+</section>
+<!-- /publications:page -->
 <section class="pg" id="contact">
 <h1>Contact</h1>
 <p class="lead">For research questions, technology services, training, collaboration or careers, write to us at <a href="mailto:info@saras-global.com">info@saras-global.com</a> or use the form below.</p>
@@ -737,7 +758,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 </section>
 </main>
 <footer><div class="fw2"><div><b>Saras Global</b><a href="mailto:info@saras-global.com">info@saras-global.com</a><a href="#contact" style="margin-top:12px">Contact page</a></div>
-<div><b>Company</b><a href="#about">About us</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#fintech">Saras Fintech</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#today">Market</a><a href="#contact">Contact</a></div>
+<div><b>Company</b><a href="#about">About us</a><a href="#research">Research</a><a href="#technology">Technology</a><a href="#fintech">Saras Fintech</a><a href="#culture">Culture</a><a href="#collaborations">Collaborations</a><a href="#today">Market</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div>
 <div><b>Saras-Trader</b><a href="#frameworks">Indicator library</a><a href="#markets">Instrument</a><a href="#observatory">Observatory</a><a href="#rank">Asset Ranking</a><a href="#evaluation">Trading Evaluation Test</a><a href="#faq">FAQ and glossary</a></div><div><b>Saras Trader Suite</b><a href="#suite">Overview and free trial</a><a href="#simulator">MagixSimulator</a><a href="#trader">MagixTrader</a><a href="#prism">MagixPrism</a><a href="#portfolio">MagixPortfolio</a><a href="https://app.saras-trader.com/register" target="_blank" rel="noopener">Start your free trial</a></div>
 <div><b>Legal</b><a href="#risk">Risk disclosure</a><a href="#privacy">Privacy and cookies</a><button type="button" class="lnk" id="ck-open" style="display:block;color:#b9c6d4;font-size:14.5px;padding:3px 0">Cookie settings</button><a href="https://in.tradingview.com/u/Saras-Trader/#published-scripts" target="_blank" rel="noopener">Saras-Trader on TradingView</a></div></div>
 <div class="fine"><p class="vc" id="vc" hidden><span class="vc-n" id="vc-n"></span> visits since December 2026</p><p>© <span id="cy">2026</span> Saras Global. All rights reserved.</p><script>(function(){var y=new Date().getFullYear(),e=document.getElementById("cy");if(e&&y>2026)e.textContent="2026–"+y})()</script><p>Informational content only. Nothing on this site is an offer, solicitation, investment advice or a representation of performance. Illustrations are synthetic. Trading involves substantial risk of loss.</p></div></footer>
@@ -1055,7 +1076,7 @@ let s="";rows.forEach((n,k)=>{s+=`<text x="0" y="${k*36+24}" font-size="12" clas
 for(let c=0;c<C;c++){const a=V.map(x=>x[c]);if(a.every(x=>x>.1)||a.every(x=>x<-.1))s+=`<rect x="${90+c*13}" y="2" width="15" height="110" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>`}
 $("#"+id).innerHTML=s}
 function decorate(){
- const labels={about:"About us",research:"Research",technology:"Technology",investing:"Approach",fintech:"Saras Fintech",culture:"Culture",collaborations:"Collaborations · Better together",frameworks:"Saras-Trader",markets:"Saras-Trader",today:"Market",observatory:"Saras-Trader",rank:"Saras-Trader · Asset Ranking",evaluation:"Saras-Trader · Trading Evaluation Test",suite:"Saras Trader Suite · Learn, practise, perform",simulator:"Saras Trader Suite · MagixSimulator",trader:"Saras Trader Suite · MagixTrader",prism:"Saras Trader Suite · MagixPrism",portfolio:"Saras Trader Suite · MagixPortfolio",faq:"Saras-Trader",contact:"Contact",risk:"Legal",privacy:"Legal"};
+ const labels={publications:"Knowledge base",about:"About us",research:"Research",technology:"Technology",investing:"Approach",fintech:"Saras Fintech",culture:"Culture",collaborations:"Collaborations · Better together",frameworks:"Saras-Trader",markets:"Saras-Trader",today:"Market",observatory:"Saras-Trader",rank:"Saras-Trader · Asset Ranking",evaluation:"Saras-Trader · Trading Evaluation Test",suite:"Saras Trader Suite · Learn, practise, perform",simulator:"Saras Trader Suite · MagixSimulator",trader:"Saras Trader Suite · MagixTrader",prism:"Saras Trader Suite · MagixPrism",portfolio:"Saras Trader Suite · MagixPortfolio",faq:"Saras-Trader",contact:"Contact",risk:"Legal",privacy:"Legal"};
  function accent(h){const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let last=null,n;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
   if(!last||(last.parentNode.classList&&last.parentNode.classList.contains("rs")))return;
   const t=last.nodeValue.replace(/\s+$/,''),i=t.lastIndexOf(" ");if(i<0)return;const tail=t.slice(i+1);if(!tail)return;
@@ -1224,4 +1245,26 @@ document.getElementById("vc-n").textContent=d.visits.toLocaleString("en-US");doc
 (function(){function go(){if(location.hash==="#consolidation"||location.hash==="#trigger")location.replace("#rank")}addEventListener("hashchange",go);go()})();
 </script>
 <!-- /stock-rank:script -->
+<!-- publications:script -->
+<script>
+/* Publications: one list for the three websites, kept in saras-trader publications/list.json */
+(()=>{const BASE="https://saras-trader.com/",page=document.getElementById("publications"),box=document.getElementById("pb-l"),tabs=document.getElementById("pb-f");let data=null,kind="All",asked=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const link=u=>{const a=new URL(u,new URL(BASE||".",location.href));return /^https?:$/.test(a.protocol)?a.href:"#publications"};
+const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function card(p){const video=p.kind==="Video",a=el("a","pb-c");a.href=link(p.url);if(video||BASE){a.target="_blank";a.rel="noopener"}
+ const pic=el("div","pb-p"),im=el("img");im.loading="lazy";im.alt="";im.src=link(p.picture);pic.append(im);if(video)pic.append(el("i"));
+ const t=el("div","pb-t");t.append(el("p","pb-m",[p.kind,day(p.date),p.length].filter(Boolean).join(" · ")),el("h3","",p.title),el("p","",p.summary),el("span","pb-a",video?"Watch on YouTube":BASE?"Read on saras-trader.com":"Read"));
+ a.append(pic,t);return a}
+function draw(){box.replaceChildren();const kinds=["All",...new Set(data.items.map(p=>p.kind))];tabs.hidden=kinds.length<3;
+ tabs.replaceChildren(...kinds.map(k=>{const b=el("button","",k==="All"?"All":k+"s");b.type="button";b.setAttribute("aria-selected",k===kind);b.setAttribute("aria-pressed",k===kind);b.onclick=()=>{kind=k;draw();[...tabs.children][kinds.indexOf(k)].focus()};return b}));
+ const seen=[...new Set([...data.headings,...data.items.map(p=>p.heading)])];
+ for(const h of seen){const list=data.items.filter(p=>p.heading===h&&(kind==="All"||p.kind===kind)).sort((x,y)=>y.date.localeCompare(x.date));
+  if(!list.length)continue;const g=el("div","pb-g");g.append(...list.map(card));box.append(el("h2","",h),g)}}
+async function load(){if(asked||!page.classList.contains("on"))return;asked=true;
+ try{const r=await fetch(BASE+"publications/list.json");if(!r.ok)throw 0;data=await r.json();draw()}
+ catch(e){asked=false;const p=el("p","","The list could not be loaded. "),a=el("a","","Open it on saras-trader.com");a.href="https://saras-trader.com/#publications";p.append(a);box.replaceChildren(p)}}
+addEventListener("hashchange",load);load()})();
+</script>
+<!-- /publications:script -->
 </body></html>
