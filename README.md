@@ -51,7 +51,7 @@ own mark (MagixPrism triangle `public/images/saras-prism-mark.png`, Magix hat
   `.tryit` panel on `#suite` and each product page. Plan cards and all other prices are in the app, for signed-in members.
   Buttons that lead to the app are teal.
 - Each page gets a dark "band" header automatically; its eyebrow text comes from the `labels`
-  map in the script.
+  map in the script. The band runs the full width and its text starts on the same left line as the home page (`.phero`, 1 Jan 2027).
 - **Pictures:** separate files in `images/`, never base64 inside the page (26 Dec 2026). Below the first screen use `loading="lazy"`
   (written before `src`) with `width` and `height`; big ones also get a 900 px wide copy (`<name>-900.webp`) in `srcset`. Indicator screenshots
   are in `images/indicators/` and listed in `IMG` in the script as `[name, width, height]`.
